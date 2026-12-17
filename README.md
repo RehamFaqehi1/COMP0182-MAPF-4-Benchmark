@@ -8,7 +8,7 @@ Two ROS 2 tasks for TurtleBot3 Burger robots in a surveyed indoor arena. **Task 
 
 Open the HTML files locally after downloading or cloning the repository.
 
-[All seven selected runs](Results/Simulation/README.md) · [Task 1 results](Results/Simulation/Task1/Task1_Results.pdf) · [Task 2 comparison](Results/Simulation/Task2/Task2_MAPF_swap1.pdf) · [Task 2 metrics](Results/Simulation/Task2/swap1_summary.csv)
+[All seven selected runs](Results/Simulation/README.md) · [Task 2 metrics](Results/Simulation/Task2/swap1_summary.csv)
 
 The three fruit searches and four position swaps below each passed their Gazebo checks. These selected runs describe one trial per target or planner. They do not measure reliability across all attempts.
 

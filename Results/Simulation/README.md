@@ -12,7 +12,7 @@ The robot started in bay A2 and read markers 42, 7 and 23 in order. It reached t
 | Banana | 2 | 150.7 | 3.724 | 3.17 | [GAZEBO-search-osxq33z1](../../task1/results/GAZEBO-search-osxq33z1/) |
 | Strawberry | 1 | 168.6 | 4.594 | 5.19 | [GAZEBO-search-au7tcxn9](../../task1/results/GAZEBO-search-au7tcxn9/) |
 
-[PDF report](Task1/Task1_Results.pdf) · [Metrics CSV](Task1/Task1_Results.csv) · [Interactive HTML](Task1/Task1_Results.html) · [Console summaries](Task1/terminal_summaries.json)
+[Metrics CSV](Task1/Task1_Results.csv) · [Interactive HTML](Task1/Task1_Results.html) · [Console summaries](Task1/terminal_summaries.json)
 
 To display recorded routes, open the HTML file locally and select the folder containing the three original run directories.
 
@@ -27,7 +27,7 @@ All four trials used the `swap_v3` simulation profile and map fingerprint `c55b6
 | CBS | 6.17 | 124.2 | 2.29 | 3.53 | 5.71 |
 | Parking-and-Wait | 5.98 | 201.2 | 2.63 | 2.90 | 5.37 |
 
-[PDF comparison](Task2/Task2_MAPF_swap1.pdf) · [Comparison CSV with run IDs](Task2/swap1_summary.csv) · [Console summaries and phase actions](Task2/terminal_summaries.json)
+[Comparison CSV with run IDs](Task2/swap1_summary.csv) · [Console summaries and phase actions](Task2/terminal_summaries.json)
 
 Reservation-based planning completed the swap 4.3 simulated seconds sooner than Joint A*. Joint A* had the smallest mean swap error. Parking-and-Wait moved one robot at a time over eight phases. These observations cover one run per planner. Live costmaps varied slightly, and the planners used different rules for releasing each move.
 
