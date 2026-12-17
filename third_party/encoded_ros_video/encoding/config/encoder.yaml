@@ -1,0 +1,9 @@
+# load these settings with: ros2 launch ros_video_encoder encoder.launch.xml
+# restart the encoder after editing. Bitrate is in bits per second (maximum 20000000)
+/**:
+  ros__parameters:
+    codec: h264
+    width: 1080
+    height: 720
+    fps: 30
+    bitrate_bps: 5000000

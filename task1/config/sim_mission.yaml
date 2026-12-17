@@ -1,0 +1,15 @@
+target_fruit: apple
+
+# record [x, y, yaw] in the map frame, in metres and radians
+# record the start and both poses in each room
+start_pose: [-1.105, 0.196, 2.317]
+rooms:
+  room_1:
+    view_pose: [-2.454, -0.371, 2.317]
+    goal_pose: [-3.986, 0.406, -2.338]
+  room_2:
+    view_pose: [-1.444, 0.563, 2.317]
+    goal_pose: [-2.600, 1.717, 2.327]
+  room_3:
+    view_pose: [-0.398, 1.530, 2.317]
+    goal_pose: [-0.927, 3.294, 0.811]

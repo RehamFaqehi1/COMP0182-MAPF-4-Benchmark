@@ -1,0 +1,6 @@
+<launch>
+  <arg name="params_file" default="$(find-pkg-share ros_video_encoder)/config/encoder.yaml"/>
+  <node pkg="ros_video_encoder" exec="encoder" output="screen">
+    <param from="$(var params_file)"/>
+  </node>
+</launch>

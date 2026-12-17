@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ros_video_decoder</name>
+  <version>1.0.0</version>
+  <description>In-process video decoding, optional ArUco processing and ROS image publication.</description>
+  <maintainer email="lab@example.invalid">MAS lab</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>cv_bridge</depend>
+  <depend>ffmpeg_encoder_decoder</depend>
+  <depend>ffmpeg_image_transport_msgs</depend>
+  <depend>libopencv-dev</depend>
+  <depend>rclcpp</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>yaml_cpp_vendor</depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_cmake_ros</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

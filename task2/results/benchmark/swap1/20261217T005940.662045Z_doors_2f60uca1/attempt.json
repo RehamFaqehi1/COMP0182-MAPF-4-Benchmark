@@ -1,0 +1,20 @@
+{
+  "mode": "simulation",
+  "series": "swap1",
+  "algorithm": "doors",
+  "run_id": "20261217T005940.662045Z_doors_2f60uca1",
+  "recorded_at": "2026-12-17T00:59:40.662045+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "rehearse.py",
+    "sim-swap",
+    "--diagonal",
+    "--both-maps",
+    "--algorithm",
+    "doors"
+  ],
+  "zenoh": false,
+  "source": "/home/amrfg/.local/state/comp0182-practice/GAZEBO-swap-k5ic621t",
+  "returncode": 0
+}

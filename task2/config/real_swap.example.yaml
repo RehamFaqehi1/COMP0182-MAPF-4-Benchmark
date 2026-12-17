@@ -1,0 +1,4 @@
+# Enter the approved positions in metres on the shared physical map.
+# The first robot in real_robots.yaml starts at S1, the second at S2.
+S1: [null, null]
+S2: [null, null]

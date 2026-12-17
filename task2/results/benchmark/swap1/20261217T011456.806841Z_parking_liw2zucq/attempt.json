@@ -1,0 +1,20 @@
+{
+  "mode": "simulation",
+  "series": "swap1",
+  "algorithm": "parking",
+  "run_id": "20261217T011456.806841Z_parking_liw2zucq",
+  "recorded_at": "2026-12-17T01:14:56.806841+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "rehearse.py",
+    "sim-swap",
+    "--diagonal",
+    "--both-maps",
+    "--algorithm",
+    "parking"
+  ],
+  "zenoh": false,
+  "source": "/home/amrfg/.local/state/comp0182-practice/GAZEBO-swap-484enh3z",
+  "returncode": 0
+}

@@ -1,0 +1,20 @@
+{
+  "mode": "simulation",
+  "series": "swap1",
+  "algorithm": "doors_cbs",
+  "run_id": "20261217T012518.742760Z_doors_cbs_vrkiq9qy",
+  "recorded_at": "2026-12-17T01:25:18.742760+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "rehearse.py",
+    "sim-swap",
+    "--diagonal",
+    "--both-maps",
+    "--algorithm",
+    "doors_cbs"
+  ],
+  "zenoh": false,
+  "source": "/home/amrfg/.local/state/comp0182-practice/GAZEBO-swap-_hcmi2kq",
+  "returncode": 0
+}

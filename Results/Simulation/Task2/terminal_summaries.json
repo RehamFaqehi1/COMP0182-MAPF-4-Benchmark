@@ -1,0 +1,656 @@
+{
+  "20261217T005940.662045Z_doors_2f60uca1": {
+    "gazebo_folder": "GAZEBO-swap-k5ic621t",
+    "map_sha256_prefix": "c55b64429fea",
+    "phase_actions": {
+      "A": [
+        "move",
+        "move",
+        "move",
+        "move",
+        "move"
+      ],
+      "B": [
+        "move",
+        "move",
+        "move",
+        "move",
+        "move"
+      ]
+    },
+    "verdict": {
+      "nav_start": "service_ready_v1",
+      "rviz_fps": 6,
+      "sim_profile": "swap_v3",
+      "scene": "team wall approximation, example starts only",
+      "rmw": "rmw_fastrtps_cpp",
+      "success": true,
+      "locate": {
+        "tb_peer": {
+          "error_m": 0.021940275711734503,
+          "error_deg": 0.05516600429094132
+        },
+        "tb_exam": {
+          "error_m": 0.006522895817380109,
+          "error_deg": 0.08307556719499938
+        }
+      },
+      "strategy": "relay",
+      "starts": {
+        "tb_exam": [
+          -0.44227854087442664,
+          -0.9518300508913277
+        ],
+        "tb_peer": [
+          -0.8250304480670303,
+          1.0820580919376788
+        ]
+      },
+      "bays": null,
+      "diagonal": true,
+      "planner": "doors",
+      "placement_hint": false,
+      "both_maps": true,
+      "detour": false,
+      "inset_cm": 0,
+      "b_yaw_deg": 0,
+      "delay_s": 0.0,
+      "sensor_rates": {
+        "tb_exam": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 15.0,
+            "configured_hz": 10
+          }
+        ],
+        "tb_peer": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 24.0,
+            "configured_hz": 10
+          }
+        ]
+      },
+      "pair_s": 7.905,
+      "local_grid_m": 0.0075,
+      "bay_stop_xy_m": 0.02,
+      "search": {
+        "centre": {
+          "moves": 6,
+          "expanded": 248,
+          "candidates": 81
+        },
+        "doors": {
+          "A": {
+            "turn_at": [
+              -0.2516666666666669,
+              -0.6216666666666668
+            ],
+            "spare_m": 0.07525010018339628,
+            "options": 845,
+            "heading_correction_deg": -0.1731675240450648
+          },
+          "B": {
+            "turn_at": [
+              -1.0683333333333334,
+              0.6949999999999998
+            ],
+            "spare_m": 0.061858496977933594,
+            "options": 570,
+            "heading_correction_deg": 0.5221042363818438
+          }
+        },
+        "moves": 10,
+        "planner_elapsed_s": 8.967013551999116,
+        "both_maps": {
+          "ages_s": {
+            "A_map": 1.0,
+            "A_pose": -0.071,
+            "B_map": 0.0,
+            "B_pose": -0.056
+          },
+          "blocked_only_a": 23,
+          "blocked_only_b": 6
+        },
+        "plan_s": 10.560269783996773
+      },
+      "feedback_timing": {
+        "profile": "swap_v3",
+        "wall_cap_s": 1.2,
+        "max_wall_gap_s": {
+          "A_odom": 0.15574,
+          "B_odom": 0.17758,
+          "A_scan": 0.34235,
+          "B_scan": 0.38997
+        },
+        "extended_checks": {}
+      },
+      "duration_s": 99.2,
+      "reason": "",
+      "swap_error_m": {
+        "A": 0.02811193034872119,
+        "B": 0.01486451916032858
+      },
+      "padded_world_m": {
+        "A": 0.0640888658997387,
+        "B": 0.06389296002472344
+      },
+      "max_observer_gap_s": 0.10000000000000853
+    }
+  },
+  "20261217T010645.098362Z_reservation_gjna9vrw": {
+    "gazebo_folder": "GAZEBO-swap-ot6twhmn",
+    "map_sha256_prefix": "c55b64429fea",
+    "phase_actions": {
+      "A": [
+        "move",
+        "move",
+        "move",
+        "move",
+        "move"
+      ],
+      "B": [
+        "move",
+        "move",
+        "move",
+        "move",
+        "move"
+      ]
+    },
+    "verdict": {
+      "nav_start": "service_ready_v1",
+      "rviz_fps": 6,
+      "sim_profile": "swap_v3",
+      "scene": "team wall approximation, example starts only",
+      "rmw": "rmw_fastrtps_cpp",
+      "success": true,
+      "locate": {
+        "tb_peer": {
+          "error_m": 0.020669434282700544,
+          "error_deg": 0.049339769217688116
+        },
+        "tb_exam": {
+          "error_m": 0.007676063600961293,
+          "error_deg": 0.08760861458108914
+        }
+      },
+      "strategy": "reservation",
+      "starts": {
+        "tb_exam": [
+          -0.44227854087442664,
+          -0.9518300508913277
+        ],
+        "tb_peer": [
+          -0.8250304480670303,
+          1.0820580919376788
+        ]
+      },
+      "bays": null,
+      "diagonal": true,
+      "planner": "reservation",
+      "placement_hint": false,
+      "both_maps": true,
+      "detour": false,
+      "inset_cm": 0,
+      "b_yaw_deg": 0,
+      "delay_s": 0.0,
+      "sensor_rates": {
+        "tb_exam": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 15.0,
+            "configured_hz": 10
+          }
+        ],
+        "tb_peer": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 24.0,
+            "configured_hz": 10
+          }
+        ]
+      },
+      "pair_s": 8.393,
+      "local_grid_m": 0.0075,
+      "bay_stop_xy_m": 0.02,
+      "search": {
+        "doors": {
+          "A": {
+            "turn_at": [
+              -0.2516666666666669,
+              -0.6216666666666668
+            ],
+            "spare_m": 0.07509630998633013,
+            "options": 845,
+            "heading_correction_deg": -0.25560480280105247
+          },
+          "B": {
+            "turn_at": [
+              -1.0683333333333334,
+              0.6949999999999998
+            ],
+            "spare_m": 0.061360423491654686,
+            "options": 422,
+            "heading_correction_deg": 0.4076459357819851
+          }
+        },
+        "moves": 10,
+        "mapf": {
+          "algorithm": "reservation",
+          "priority_order": [
+            "B",
+            "A"
+          ],
+          "concurrent_steps": 5,
+          "wait_steps": {
+            "A": 0,
+            "B": 0
+          },
+          "initial_wait_steps": 0
+        },
+        "centre": {
+          "candidates": 80,
+          "expanded": 356
+        },
+        "planner_elapsed_s": 5.1678745899989735,
+        "both_maps": {
+          "ages_s": {
+            "A_map": 1.1,
+            "A_pose": -0.031,
+            "B_map": 0.0,
+            "B_pose": -0.036
+          },
+          "blocked_only_a": 21,
+          "blocked_only_b": 11
+        },
+        "plan_s": 6.279768393000268
+      },
+      "feedback_timing": {
+        "profile": "swap_v3",
+        "wall_cap_s": 1.2,
+        "max_wall_gap_s": {
+          "A_odom": 0.18534,
+          "B_odom": 0.16479,
+          "A_scan": 0.32521,
+          "B_scan": 0.4128
+        },
+        "extended_checks": {}
+      },
+      "duration_s": 94.9,
+      "reason": "",
+      "swap_error_m": {
+        "A": 0.01645420536574789,
+        "B": 0.034108301767942655
+      },
+      "padded_world_m": {
+        "A": 0.06733798206852812,
+        "B": 0.06047146902658471
+      },
+      "max_observer_gap_s": 0.10000000000000853
+    }
+  },
+  "20261217T011456.806841Z_parking_liw2zucq": {
+    "gazebo_folder": "GAZEBO-swap-484enh3z",
+    "map_sha256_prefix": "c55b64429fea",
+    "phase_actions": {
+      "A": [
+        "move",
+        "move",
+        "move",
+        "hold",
+        "hold",
+        "hold",
+        "move",
+        "move"
+      ],
+      "B": [
+        "hold",
+        "hold",
+        "hold",
+        "move",
+        "move",
+        "move",
+        "hold",
+        "hold"
+      ]
+    },
+    "verdict": {
+      "nav_start": "service_ready_v1",
+      "rviz_fps": 6,
+      "sim_profile": "swap_v3",
+      "scene": "team wall approximation, example starts only",
+      "rmw": "rmw_fastrtps_cpp",
+      "success": true,
+      "locate": {
+        "tb_peer": {
+          "error_m": 0.018250683114523734,
+          "error_deg": 0.08277204101087525
+        },
+        "tb_exam": {
+          "error_m": 0.007196140843462454,
+          "error_deg": 0.11495663231681143
+        }
+      },
+      "strategy": "parking",
+      "starts": {
+        "tb_exam": [
+          -0.44227854087442664,
+          -0.9518300508913277
+        ],
+        "tb_peer": [
+          -0.8250304480670303,
+          1.0820580919376788
+        ]
+      },
+      "bays": null,
+      "diagonal": true,
+      "planner": "parking",
+      "placement_hint": false,
+      "both_maps": true,
+      "detour": false,
+      "inset_cm": 0,
+      "b_yaw_deg": 0,
+      "delay_s": 0.0,
+      "sensor_rates": {
+        "tb_exam": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 15.0,
+            "configured_hz": 10
+          }
+        ],
+        "tb_peer": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 24.0,
+            "configured_hz": 10
+          }
+        ]
+      },
+      "pair_s": 8.028,
+      "local_grid_m": 0.0075,
+      "bay_stop_xy_m": 0.02,
+      "search": {
+        "doors": {
+          "A": {
+            "turn_at": [
+              -0.2516666666666669,
+              -0.6216666666666668
+            ],
+            "spare_m": 0.07528394054149316,
+            "options": 846,
+            "heading_correction_deg": -0.18787633285692923
+          },
+          "B": {
+            "turn_at": [
+              -1.0516666666666667,
+              0.7116666666666664
+            ],
+            "spare_m": 0.056033395851913415,
+            "options": 427,
+            "heading_correction_deg": 0.4799219232306897
+          }
+        },
+        "moves": 8,
+        "mapf": {
+          "algorithm": "parking",
+          "priority_order": [
+            "A",
+            "B"
+          ],
+          "concurrent_steps": 0,
+          "wait_steps": {
+            "A": 3,
+            "B": 5
+          },
+          "holding_point_m": [
+            -1.4516666666666667,
+            -0.03833333333333355
+          ]
+        },
+        "centre": {
+          "candidates": 82,
+          "expanded": 1263
+        },
+        "planner_elapsed_s": 5.97617580899896,
+        "both_maps": {
+          "ages_s": {
+            "A_map": 1.0,
+            "A_pose": -0.025,
+            "B_map": 0.0,
+            "B_pose": -0.05
+          },
+          "blocked_only_a": 22,
+          "blocked_only_b": 9
+        },
+        "plan_s": 7.221349357998406
+      },
+      "feedback_timing": {
+        "profile": "swap_v3",
+        "wall_cap_s": 1.2,
+        "max_wall_gap_s": {
+          "A_odom": 0.28388,
+          "B_odom": 0.30127,
+          "A_scan": 0.41639,
+          "B_scan": 0.41601
+        },
+        "extended_checks": {}
+      },
+      "duration_s": 201.2,
+      "reason": "",
+      "swap_error_m": {
+        "A": 0.0235954910461239,
+        "B": 0.028978378706009555
+      },
+      "padded_world_m": {
+        "A": 0.05876115443764557,
+        "B": 0.053715712623344125
+      },
+      "max_observer_gap_s": 0.20000000000000018
+    }
+  },
+  "20261217T012518.742760Z_doors_cbs_vrkiq9qy": {
+    "gazebo_folder": "GAZEBO-swap-_hcmi2kq",
+    "map_sha256_prefix": "c55b64429fea",
+    "phase_actions": {
+      "A": [
+        "move",
+        "move",
+        "hold",
+        "move",
+        "move",
+        "move"
+      ],
+      "B": [
+        "move",
+        "move",
+        "move",
+        "hold",
+        "hold",
+        "move"
+      ]
+    },
+    "verdict": {
+      "nav_start": "service_ready_v1",
+      "rviz_fps": 6,
+      "sim_profile": "swap_v3",
+      "scene": "team wall approximation, example starts only",
+      "rmw": "rmw_fastrtps_cpp",
+      "success": true,
+      "locate": {
+        "tb_peer": {
+          "error_m": 0.018511011880146994,
+          "error_deg": 0.10152848003639058
+        },
+        "tb_exam": {
+          "error_m": 0.006218294745297529,
+          "error_deg": 0.13114911352723363
+        }
+      },
+      "strategy": "doors_cbs",
+      "starts": {
+        "tb_exam": [
+          -0.44227854087442664,
+          -0.9518300508913277
+        ],
+        "tb_peer": [
+          -0.8250304480670303,
+          1.0820580919376788
+        ]
+      },
+      "bays": null,
+      "diagonal": true,
+      "planner": "doors_cbs",
+      "placement_hint": false,
+      "both_maps": true,
+      "detour": false,
+      "inset_cm": 0,
+      "b_yaw_deg": 0,
+      "delay_s": 0.0,
+      "solver": "cbs",
+      "sensor_rates": {
+        "tb_exam": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 15.0,
+            "configured_hz": 10
+          }
+        ],
+        "tb_peer": [
+          {
+            "sensor": "hls_lfcd_lds",
+            "type": "ray",
+            "original_hz": 5.0,
+            "configured_hz": 10
+          },
+          {
+            "sensor": "lab7_rgb",
+            "type": "camera",
+            "original_hz": 24.0,
+            "configured_hz": 10
+          }
+        ]
+      },
+      "pair_s": 5.792,
+      "local_grid_m": 0.0075,
+      "bay_stop_xy_m": 0.02,
+      "search": {
+        "centre": {
+          "moves": 5,
+          "expanded": 2,
+          "candidates": 81
+        },
+        "doors": {
+          "A": {
+            "turn_at": [
+              -0.2516666666666669,
+              -0.6216666666666668
+            ],
+            "spare_m": 0.07532926782829884,
+            "options": 844,
+            "heading_correction_deg": -0.18108702428588802
+          },
+          "B": {
+            "turn_at": [
+              -1.0683333333333334,
+              0.6949999999999998
+            ],
+            "spare_m": 0.06019393563559858,
+            "options": 423,
+            "heading_correction_deg": 0.07429498380233221
+          }
+        },
+        "moves": 9,
+        "cbs": {
+          "low_calls": 4,
+          "low_expanded": 49,
+          "conflicts": 1,
+          "expanded": 2
+        },
+        "planner_elapsed_s": 6.170883383001637,
+        "both_maps": {
+          "ages_s": {
+            "A_map": 0.9,
+            "A_pose": -0.082,
+            "B_map": 0.0,
+            "B_pose": -0.088
+          },
+          "blocked_only_a": 18,
+          "blocked_only_b": 6
+        },
+        "plan_s": 6.554208273002587
+      },
+      "feedback_timing": {
+        "profile": "swap_v3",
+        "wall_cap_s": 1.2,
+        "max_wall_gap_s": {
+          "A_odom": 0.27305,
+          "B_odom": 0.31153,
+          "A_scan": 0.31146,
+          "B_scan": 0.42318
+        },
+        "extended_checks": {}
+      },
+      "duration_s": 124.2,
+      "reason": "",
+      "swap_error_m": {
+        "A": 0.01044386984215838,
+        "B": 0.03527127365218786
+      },
+      "padded_world_m": {
+        "A": 0.05850442611582107,
+        "B": 0.05714593437101936
+      },
+      "max_observer_gap_s": 0.20000000000000284
+    }
+  }
+}

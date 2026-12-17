@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场地实况 · COMP0182</title>
+<style>
+:root{color-scheme:light;--ink:#142c3d;--sub:#536777;--paper:#f3f5f4;--hair:#dbe2e1;--a:#007966;--b:#b4470b;--accent:#0bb599;--orange:#ff994c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}main{max-width:1536px;margin:auto;padding:20px 3.3% 16px}header,nav,footer,.line,.scale,.playback,.controls,.kind{display:flex;align-items:center;gap:12px}header,footer,.line,.scale{justify-content:space-between}
+header{margin-bottom:16px}h1{font-size:23px;letter-spacing:1px}.logo{width:40px;height:40px;flex-shrink:0}.kicker{color:var(--sub);font:600 11px/1.3 ui-monospace,Consolas,monospace;letter-spacing:1.6px}
+small,.sub,footer{font-size:13px;color:var(--sub)}
+button{border:1px solid var(--hair);background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px 15px;border-radius:9px}button:hover{border-color:#008477}button[aria-pressed=true],.mainbtn{background:#143845;color:white;border-color:#143845}
+#status{border:1px solid currentColor;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:650;color:#526973;background:#fff;white-space:nowrap}
+#status[data-s=go]{color:#006450;background:#e3f8ef;border-color:#abdfcc}#status[data-s=bad]{color:#972e0c;background:#fff1e4;border-color:#d37648}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(344px,1fr);gap:16px}
+.board{position:relative;background:#102737;border-radius:19px;overflow:hidden;min-height:435px;box-shadow:0 12px 30px #0d293a0d}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.boardtop,.legend{position:absolute;display:flex;align-items:center;color:#b5cfd6;gap:16px;left:22px;right:22px;pointer-events:none}
+.boardtop{top:17px;justify-content:space-between;font-size:13px}.legend{bottom:16px;font-size:12px;flex-wrap:wrap;gap:14px}.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:24px;border-top:3px solid #41dcbc;border-radius:1px}#lb:before{border-color:#ff9e5f}#lp:before{border-top:2px dashed #cfe2e4}#clock{font:600 30px/1.1 Consolas,monospace;letter-spacing:-1px;color:#fff}
+#stale{position:absolute;left:50%;bottom:53px;transform:translateX(-50%);color:#ffe3bd;background:#573414ee;border:1px solid #ba7540;border-radius:10px;font-size:14px;padding:8px 15px;white-space:nowrap}
+aside{padding:20px 22px 10px;border:1px solid var(--hair);border-radius:19px;background:#fff;min-height:clamp(475px,68vh,712px);display:flex;flex-direction:column}
+h2{font-size:21px}.sub{padding-top:4px}#headline{font-size:clamp(21px,2vw,29px);font-weight:680;letter-spacing:.2px;line-height:1.3;margin:12px 0 4px}#why{color:var(--sub);font-size:14px;min-height:40px}
+.cards{display:flex;gap:9px;margin:13px 0}article{flex:1;background:#edf8f4;color:var(--a);padding:12px 13px;border-radius:12px;min-width:0}
+article.second{background:#fff2e7;color:var(--b)}article.neutral{background:#f0f3f6;color:#536777}
+article p{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+article strong{display:block;font-size:20px;line-height:1.3;margin:4px 0}article small{font-size:12px;color:inherit}
+#metric{padding:10px 2px 17px;border-bottom:1px solid var(--hair);font-size:14px;color:var(--sub)}
+#metric b{font-size:18px;color:var(--ink)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px}
+.loghead{font-size:14px;font-weight:650;margin:15px 0 6px}.loghead small{font-size:12px;font-weight:400}
+ol{list-style:none;padding:0;margin:0;min-height:132px}li{display:flex;align-items:center;gap:12px;min-height:32px;font-size:14px;border-bottom:1px solid #eef1f2;line-height:1.3;padding:5px 0}
+li:last-child{border:0}li time{font:13px Consolas,monospace;color:var(--sub);min-width:42px}li b{font:700 14px Consolas,monospace;color:var(--a)}li b[data-key=B]{color:var(--b)}
+.playback{margin-top:15px;padding:9px 16px;background:white;border:1px solid var(--hair);border-radius:13px}
+input{accent-color:var(--a);flex:1;min-width:50px;cursor:pointer}output{font:14px Consolas,monospace}footer{margin-top:14px;font-size:12px;gap:15px}#hint{font-weight:600}#scene{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+[hidden]{display:none!important}button:focus-visible,input:focus-visible{outline:3px solid #028373;outline-offset:3px}
+@media(min-height:830px){aside{padding:26px}article{padding:17px}li{min-height:39px}.loghead{margin-top:20px}#why{min-height:48px}.cards{margin:20px 0}}
+@media(max-width:860px){main{padding:14px}.layout{grid-template-columns:1fr}.board{min-height:0;height:min(83vw,550px)}aside{min-height:0}header,footer{align-items:flex-start;flex-wrap:wrap}.controls,nav{gap:7px}header{gap:8px}h1{font-size:21px}button{font-size:13px;padding:7px 11px}#scene{display:none}.legend{bottom:8px;font-size:11px;left:13px;gap:9px}.boardtop{top:10px;left:14px;right:14px}#clock{font-size:22px}.playback{padding:10px;gap:7px}output{font-size:12px}#stale{font-size:12px;bottom:36px}.kicker{letter-spacing:.9px}aside{padding:16px}article{padding:10px}article strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kind"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#123545"/><path d="M10 11h12v18h12" stroke="#47dbb8" stroke-width="3" fill="none"/><circle cx="10" cy="11" r="4" fill="#47dbb8"/><path d="M34 17h-6v18H11" fill="none" stroke="#ff9e5f" stroke-width="3"/><circle cx="34" cy="17" r="4" fill="#ff9e5f"/></svg>
+<div><div class="kicker">COMP0182 &nbsp; / &nbsp; MAS</div><h1 id="mode">场地实况</h1></div></div>
+<div class="controls"><nav id="tabs" hidden><button id="one">找水果</button><button id="two">双车换位</button></nav><div id="scene"></div><div id="status" role="status">等待记录</div></div>
+</header>
+<section class="layout">
+<div class="board">
+<canvas id="map" aria-label="本场地图、按时间记录的 TF 位置和运动轨迹"></canvas>
+<div class="boardtop"><span id="title"></span><output id="clock">00:00.0</output></div>
+<div id="stale" hidden></div>
+<div class="legend"><span id="la">A 车轨迹</span><span id="lb">B 车轨迹</span><span id="lp">计划路线</span></div>
+</div>
+<aside>
+<div class="line"><h2 id="task">任务进度</h2><small id="unit"></small></div>
+<div id="headline"></div><p id="why"></p>
+<div id="cards" class="cards"></div>
+<div id="metric" class="line"></div>
+<div class="loghead line">关键事件<small>最新在上 · 任务时间</small></div>
+<ol id="log"></ol>
+</aside>
+</section>
+<div class="playback" id="playback" hidden>
+<button class="mainbtn" id="play">暂停</button><input id="at" type="range" min="0" max="100" step="any" value="0" aria-label="回放秒数"><output id="elapsed"></output><button id="rate">2×</button>
+</div>
+<footer><span id="hint">只读 · 关闭看板不会停车。以任务终端和实车为准。</span><span id="mapid"></span></footer>
+</main>
+<script type="application/json" id="settings">@@SETTINGS@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),cfg=JSON.parse(el("settings").textContent),demo=!!cfg.examples,area=cfg.arena;
+const palette=["#41dcbc","#ff9e5f"],names={apple:"苹果",banana:"香蕉",strawberry:"草莓"};
+let pair=!!cfg.trial,data=null,cursor=0,rate=2,playing=true,last=performance.now(),stamp=0,step=null,active=false,lastSeq=-1;
+const waitingFor=d=>{const m=/needs ([AB]) (\d+)/.exec(d);return m?m[1]+" 车完成第 "+m[2]+" 段":"对方确认"};
+const fruit=x=>names[x]||x||"待确认", num=x=>x.toFixed(2), pad=x=>String(x).padStart(2,"0");
+const elapsed=(t,short=false)=>pad(Math.floor(t/60))+":"+pad(Math.floor(t%60))+(short?"":"."+Math.floor(10*t+.00001)%10);
+function text(id,value){const n=el(id);if(n.textContent!==String(value))n.textContent=String(value)}
+function unit(tag,content){let n=document.createElement(tag);n.textContent=content;return n}
+function card(lead,txt,tip,cls=""){let n=document.createElement("article");n.className=cls;n.append(unit("p",lead),unit("strong",txt),unit("small",tip));return n}
+function metric(a,b){el("metric").replaceChildren(unit("span",a),unit("b",b))}
+function inRange(rows){return (rows||[]).filter(r=>r[0]<=cursor+.00001)}
+function distance(p){return Math.hypot(p[1]-p[3],p[2]-p[4])}
+function label(e){
+ let [t,k,x,d]=e,n=d.split(" ")[0];
+ if(x==="choice")return "进度复核 · 选定路线 "+d.split(" ")[1];
+ if(x==="read")return d;
+ if(!pair&&x==="arrived")return "到达"+(data.order[Number(n)-1]||"停车点");
+ return ({delay:"按实验设置延迟发车",move:"开始第 "+n+" 段",arrived:"停稳确认 · 第 "+n+" 段",verify:"核对停车反馈",wait:"让行，等待 "+waitingFor(d),parked:"已确认停车",hold_done:"让行结束",hold:"保持等待",abort:"已中断，请看终端",finish:"任务结束",stop:"收到停车记录"})[x]||x;
+}
+function setLog(events){
+ let list=events.slice(-5).reverse().map(e=>{let li=document.createElement("li"),badge=unit("b",e[1]==="pair"?"双":e[1]);badge.dataset.key=e[1];li.append(unit("time",elapsed(e[0],true)),badge,unit("span",label(e)));return li});
+ if(!list.length)list.push(unit("li",data?"等待到达或读牌记录":"车端不需要为看板启动额外程序"));
+ el("log").replaceChildren(...list)
+}
+function headline(a,b){text("headline",a);text("why",b)}
+function analyse(f,rows,events,signs,ended){
+ const cards=el("cards"),pos=rows.at(-1);
+ if(pair){
+   const choice=events.find(x=>x[2]==="choice"),n=choice?Number(choice[3].split(" ")[1].split("/")[0]):1;
+   const opt=f.options||[],routes=opt[n-1],progress=[];
+   const elements=["A","B"].map((k,i)=>{
+     const own=events.filter(x=>x[1]===k),e=own.at(-1),x=e?.[2],d=e?.[3]||"",j=d.split(" ")[0];
+     const state=({move:"执行路段",verify:"核对停稳",wait:"正在让行",delay:"延迟发车",parked:"已停妥",hold_done:"完成等待",arrived:"到达",hold:"等待",abort:"任务中断"})[x]||"待命";
+     const done=own.filter(x=>x[2]==="arrived"||x[2]==="hold_done").length;
+     let detail=x==="wait"?"等 "+waitingFor(d):(x==="move"||x==="verify")?"第 "+j+" 段":"完成 "+done+" 段";
+     progress.push([x,d]); return card(k+" 车 · "+(demo?"仿真":cfg.names[i]),ended?(f.ok?"已完成":"已结束"):state,detail,i?"second":"")
+   });
+   cards.replaceChildren(...elements);
+   let waiting=progress.findIndex(v=>v[0]==="wait"),both=progress.every(v=>v[0]==="move");
+   if(!f.track?.length) headline("等待双车记录","请在独立的任务终端执行同一轮次的 run。");
+   else if(waiting>=0)headline("AB"[waiting]+" 车让行","等待 "+waitingFor(progress[waiting][1])+"。确认停稳并满足条件后才继续。");
+   else if(progress[1][0]==="delay")headline("A 车先出门","本轮设置了 B 车延迟。路线根据两车的实测进度决定。");
+   else headline(both?"双车都在执行路段":"核对两车进度",choice?"出门选定路线 "+n+" / "+opt.length+"，当时估计 B 相对 A 落后 "+choice[3].split(" ").at(-1).replace("s","")+" 秒。":"每段按两车位置和前置条件放行，允许同时行驶。");
+   metric("当前 / 已观测最近中心距",pos?num(distance(pos))+" / "+num(f.nearest??Math.min(...rows.map(distance)))+" m":"—");
+   return routes&&opt.length>1&&!choice?{A:routes.A.slice(0,2),B:routes.B.slice(0,2)}:routes;
+ }
+ let order=f.order||["B1","B2","B3"],i=signs.length,next=order[i],all=i===order.length;
+ cards.replaceChildren(...order.map(k=>{const sign=signs.find(r=>r[1]===k);return card(k,sign?fruit(sign[2]):"未读",sign?"ID "+sign[3]+" · "+sign[4]+" 帧":data&&k===next?"下一块":"待确认",sign?"":"neutral")}));
+ const target=all&&signs.find(s=>s[2]===f.target);
+ if(!data)headline("等待新任务","请在另一终端完成路线预览和现场确认。");
+ else if(all)headline(f.short?"已读 B1":target?"已读完 · 目标在 "+target[1]:"已读完三块牌",f.short?"短程只确认第一块牌。":"停车结果由任务程序单独核对。");
+ else headline(events.length>signs.length?"核对 "+next+" 门牌":"下一站 "+next,"已读 "+i+" / "+order.length+" 块。"+(f.short?"本轮只到 B1。":"读完全部门牌后再确定停车房间。"));
+ const meters=f.metres??rows.reduce((v,r,i,a)=>i&&r[0]-a[i-1][0]<1?v+Math.hypot(r[1]-a[i-1][1],r[2]-a[i-1][2]):v,0);
+ metric(f.short?"短程 · 估计已走":("目标 "+fruit(f.target)+" · 估计已走"),pos?num(meters)+" m":"—");
+ return null;
+}
+function draw(rows,routes,views,signs,dim){
+ const canvas=el("map"),ratio=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const width=Math.round(w*ratio),height=Math.round(h*ratio);
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ const c=canvas.getContext("2d");c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
+ const [x0,y0,x1,y1]=area.bounds,r=area.cell;
+ let l=x1,b=y1,u=y0,right=x0;
+ for(const [x,y,n] of area.rows){l=Math.min(l,x0+x*r);right=Math.max(right,x0+(x+n)*r);b=Math.min(b,y0+y*r);u=Math.max(u,y0+(y+1)*r)}
+ if(!(l<right&&b<u)){l=x0;right=x1;b=y0;u=y1}
+ let s=Math.min((w-44)/(right-l+.34),(h-(w<500?55:85))/(u-b+.34));
+ let mx=w/2-(l+right)/2*s,my=h/2+(u+b)/2*s+6;
+ const xy=([x,y])=>[mx+x*s,my-y*s];
+ c.lineWidth=1;c.strokeStyle="#234051";
+ for(let x=mx%(.5*s);x<w;x+=s*.5){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
+ for(let y=my%(.5*s);y<h;y+=s*.5){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+ for(const [a,j,n,k] of area.rows){
+   let [x,y]=xy([x0+a*r,y0+(j+1)*r]);
+   c.fillStyle=k?"#94afbb":"#244557";
+   c.fillRect(x,y,n*s*r+.65,r*s+.65)
+ }
+ c.fillStyle="#d7e4eb";c.font="12px Consolas,monospace";c.textAlign="left";c.textBaseline="middle";
+ let scale=w<500?.25:.5;
+ c.fillRect(17,h-52,s*scale,1.7);c.fillRect(17,h-56,1.6,8);c.fillRect(17+s*scale,h-56,1.6,8);c.fillText(scale+" m",17,h-67);
+ function path(ps,color,line,dash=[]){
+   if(!ps||ps.length<2)return;
+   c.lineWidth=line;c.lineJoin=c.lineCap="round";c.setLineDash(dash);c.beginPath();c.strokeStyle=color;
+   for(let i=0;i<ps.length;i++){const v=ps[i];if(!v)continue;const [x,y]=xy(v);if(i===0||!ps[i-1])c.moveTo(x,y);else c.lineTo(x,y)}
+   c.stroke();c.setLineDash([])
+ }
+ function dot(p,color,label,yaw=null){
+   if(!p||p.length<2)return;
+   let [x,y]=xy(p),radius=w<500?11:14;
+   if(yaw!==null){
+     c.save();c.translate(x,y);c.rotate(-yaw);c.fillStyle=color;c.beginPath();c.moveTo(radius+11,0);c.lineTo(radius+2,-5);c.lineTo(radius+2,5);c.fill();c.restore()
+   }
+   c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=color;c.fill();c.lineWidth=2;c.strokeStyle="#faffff";c.stroke();c.textAlign="center";c.fillStyle="#092738";c.font="bold "+(w<500?12:14)+"px Segoe UI";c.fillText(label,x,y+.5);
+ }
+ if(routes)for(const [i,k] of ["A","B"].entries())path(routes[k],palette[i]+"a5",2,[5,6]);
+
+ if(!rows.length)return;
+ c.globalAlpha=dim?0.52:1;
+ const current=rows.at(-1);
+ for(let i=0;i<(pair?2:1);i++){
+   let a=1+2*i,ps=[];
+   rows.forEach((r,j)=>{if(j&&r[0]-rows[j-1][0]>1)ps.push(null);ps.push(r.slice(a,a+2))});
+   path(ps,"#061d29ac",7);path(ps,palette[i],3.5)
+ }
+ if(views)for(const [k,p] of Object.entries(views)){
+   const delta=Math.hypot(p[0]-current[1],p[1]-current[2])*s,offset=w<500?26:33;
+   const marker=delta<offset?[p[0],p[1]+offset/s]:p;
+   if(marker!==p)path([p,marker],"#d6e6ed",1.5,[2,3]);
+   dot(marker,signs.some(r=>r[1]===k)?"#b9ef87":"#d6e6ed",k)
+ }
+ for(let i=0;i<(pair?2:1);i++)dot(current.slice(1+i*2,3+i*2),palette[i],"AB"[i],pair?null:current[3]);
+ c.globalAlpha=1
+}
+function show(){
+ const f=data||{},rows=inRange(f.track),signs=inRange(f.signs),events=inRange(f.events);
+ const t=performance.now(),late=!demo&&data&&!f.done&&(!active||t-stamp>2600);
+ const ended=f.done&&(!demo||cursor>=f.end);
+ text("mode",demo?"场地演练":"场地实况");
+ text("title",demo?"GAZEBO  /  TF 仿真记录":cfg.session+(pair?"  /  "+cfg.trial:"")+"  ·  TF 定位估计");
+ text("scene",demo?"记录回放":cfg.names.join("  +  "));
+ text("unit",pair?"按路段进度":f.short?"短程核对":"读牌与停车");
+ text("la",pair?"A 车轨迹":"行驶轨迹");el("lb").hidden=el("lp").hidden=!pair;
+ text("task",pair?"双车换位":f.short?"A → B1":"寻找水果");
+ text("clock",elapsed(cursor));text("mapid","MAP   "+cfg.map+"   /   "+(area.cell*100).toFixed(2)+" cm 每格");
+ let state=demo?"仿真回放":!data?"等任务启动":ended?(f.ok?"任务已完成":"已结束，未通过"):late?(active?"更新中断":"等待位置更新"):"记录更新中";
+ text("status",state);
+ el("status").dataset.s=(!demo&&((late&&active)||(ended&&!f.ok)))?"bad":(active||demo||ended)?"go":"";
+ el("stale").hidden=!late; text("stale",active?"位置未更新 · 请查看任务终端":"等待下一次位置更新");
+ const routes=analyse(f,rows,events,signs,ended);
+ for(let r of signs)events.push([r[0],"A","read",r[1]+" 读到"+fruit(r[2])+" · ID "+r[3]]);
+ events.sort((a,b)=>a[0]-b[0]);
+ if(ended)headline(f.ok?(pair?"换位完成":f.short?"短程已完成":"任务报告完成"):"本次未通过",f.ok?"已记录任务终点。仍请人工核对现场录像与停车位置。":"已结束。请在任务终端查看具体的停止原因。");
+ if(late&&active)headline("更新已中断","画面保留最后一次记录。看板无法判断实车是否停下，请立即核对现场。");
+ setLog(events);draw(rows,routes,f.views,signs,late);
+ if(demo){el("at").value=cursor;text("elapsed",elapsed(cursor,true)+" / "+elapsed(f.end,true));text("play",playing?"暂停":ended?"重播":"播放")}
+}
+if(demo){
+ el("tabs").hidden=el("playback").hidden=false;
+ text("hint","隔离 Gazebo 历史记录 · 使用 TF 估计，无真车连接。门牌按读到的时间显示。");
+ function select(i){
+   pair=i===1;data=cfg.examples[i];el("at").max=data.end;cursor=0;last=performance.now();playing=true;
+   for(const id of ["one","two"])el(id).setAttribute("aria-pressed",String(id===(pair?"two":"one")));
+   show()
+ }
+ el("one").onclick=()=>select(0);el("two").onclick=()=>select(1);
+ el("at").oninput=e=>{playing=false;cursor=+e.target.value;show()};
+ el("play").onclick=()=>{if(cursor>=data.end)cursor=0;playing=!playing;last=performance.now();show()};
+ el("rate").onclick=()=>{rate=({1:2,2:4,4:8,8:1})[rate];text("rate",rate+"×")};
+ select(1);
+ setInterval(()=>{let t=performance.now();if(playing){cursor=Math.min(data.end,cursor+rate*(t-last)/1000);if(cursor>=data.end)playing=false;show()}last=t},100);
+}else{
+ window.receive=([seq,frame])=>{
+   if(seq<=lastSeq)return;lastSeq=seq;
+   data=frame;
+   const current=data?.track.at(-1)?.[0]??null;
+   if(current!==step){
+     active=current!==null&&step!==null&&current>step;
+     step=current;stamp=performance.now()
+   }
+   cursor=Math.max(current||0,data?.events.at(-1)?.[0]||0,data?.signs?.at(-1)?.[0]||0,data?.end||0);
+   show()
+ };
+ function pulse(){
+   const script=document.createElement("script");
+   script.src="pulse.js?v="+Date.now();
+   script.onload=script.onerror=()=>{script.remove();setTimeout(pulse,350)};
+   document.head.appendChild(script)
+ }
+ show();pulse();setInterval(show,950);
+}
+window.addEventListener("resize",show);
+</script>
+</body>
+</html>

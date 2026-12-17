@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场地回放 · COMP0182</title>
+<style>
+:root{--ink:#132f36;--sub:#52686b;--rule:#d4dfdc;--sea:#06705d;--a:#165cd0;--b:#c15118;--wash:#eff4f1;--paper:#fff;--no:#a83522}
+*{box-sizing:border-box}
+body,button,select,input{font:15px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink)}
+body{background:var(--wash);margin:0} main{width:min(1210px,95%);margin:auto;padding:20px 0}
+header,nav,.row,.controls,.legend,.split,.tabs,.vehicle,.legend label,.pill,.item,.head{display:flex;align-items:center;gap:10px}
+h1,h2,p{margin:0}h1{font-size:27px;line-height:1.3;letter-spacing:-.5px}h2{font-size:18px;letter-spacing:-.3px}
+header,.split,.head{justify-content:space-between}
+.sub,.legend,footer{color:var(--sub);font-size:13px}
+.brand{background:var(--ink);color:white;border-radius:14px;display:grid;place-items:center;width:48px;height:48px;flex:none}
+.pill,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.9px}
+.eyebrow{color:var(--sea);margin-bottom:2px}
+.pill{padding:6px 12px;border-radius:24px;color:#145545;background:#daeae2;letter-spacing:.2px}
+.pill:before{content:"";border:2px solid currentColor;width:6px;height:6px;border-radius:50%}
+.card{border:1px solid var(--rule);background:var(--paper);border-radius:18px;box-shadow:0 2px 3px #24453a04;min-width:0}
+button,select{min-width:0;border:1px solid #ccdad7;border-radius:10px;background:white;cursor:pointer;padding:8px 13px;font-weight:600}
+button:hover,select:hover{background:#ecf4f2;border-color:#74968c}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5296ef;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+nav{margin:16px 0 12px;gap:14px;flex-wrap:wrap}
+.tabs{background:#dce6e1;padding:4px;gap:2px;border-radius:13px}
+.tabs button{border:0;background:none;padding:7px 21px;color:#455f61}
+.tabs button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 4px #19392f1f}
+#runs{flex:1;border-color:#c5d3cf;background:#fff;max-width:100%;height:45px;padding-right:14px}
+#navinfo{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px}
+#navinfo button{padding:7px 12px;background:transparent;font-size:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(333px,1fr);gap:14px;align-items:start}
+.stage{overflow:hidden}
+.head{padding:15px 20px 10px;flex-wrap:wrap}
+canvas{display:block;width:100%;height:clamp(370px,53vh,570px);touch-action:pan-y}
+.legend{flex-wrap:wrap;gap:10px 18px;padding:5px 20px 12px}
+.legend label{cursor:pointer;gap:6px}.legend input{margin:0;accent-color:var(--sea);width:15px;height:15px}
+.line{display:inline-block;width:24px;border-top:3px solid var(--a);vertical-align:middle;margin-right:4px}
+.line.b{border-color:var(--b)}
+#comparison{margin:0 20px 12px;padding:10px 13px;background:#f0f5f3;border-radius:10px;font-size:13px;color:#3e555b}
+#comparison select{font-size:13px;padding:4px 8px;max-width:100%}
+#comparison .row{gap:6px;flex-wrap:wrap;margin-bottom:4px}
+#comparison strong{color:#075e50;margin-left:auto}
+.transport{padding:14px 20px 16px;border-top:1px solid var(--rule)}
+#progress{width:100%;margin:2px 0 9px;cursor:pointer;accent-color:var(--sea)}
+#axis{position:relative;height:10px;margin:0 8px}
+#axis i{width:3px;height:9px;position:absolute;background:var(--sea);border-radius:3px}
+#axis i.warn{background:#c05619}
+.controls{gap:8px}
+#play{background:var(--ink);color:white;min-width:96px}
+#clock{margin-left:auto;font:600 15px "Consolas",monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
+#speed{padding:8px}
+.detail{display:grid;gap:12px;min-width:0}
+.panel{padding:18px 20px}
+#lead{font-size:21px;letter-spacing:-.4px;line-height:1.4}
+#note{font-size:14px;color:var(--sub);margin-top:8px;min-height:42px;overflow-wrap:anywhere}
+#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.metric{border-top:1px solid var(--rule);padding-top:9px;font-size:13px;color:var(--sub)}
+.mval{display:block;font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.45px}
+#state{margin-top:14px}
+.vehicle{background:#edf4ff;padding:9px 12px;border-radius:11px;font-size:14px;font-weight:600}
+.vehicle+.vehicle{background:#fcf0e7;margin-top:6px}
+.id{display:grid;place-items:center;border-radius:24px;background:var(--a);color:#fff;width:26px;height:26px;font:bold 15px Consolas;flex:none}
+.vehicle+.vehicle .id{background:var(--b)}
+.wait{color:#883608}
+#state small{display:block;color:#445e63;font-size:12px;font-weight:400}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.room{padding:8px;border-radius:11px;border:1px solid #d9e3e0;font-size:13px;line-height:1.55;background:#f8faf9}
+.room b{display:block;font-size:16px;margin:3px 0}
+.room.chosen{background:#e3f6e9;border-color:#5b9f79;color:#185648}
+.room.seen{border-color:#96b8e5;background:#eff6ff}
+#focus{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
+#focus button{font-size:13px;line-height:1.25;padding:7px 9px;border-radius:20px;color:#0e6152}
+#events{overflow-y:auto;max-height:192px;scrollbar-width:thin;position:relative;padding:0 3px 0 0}
+.item{width:100%;text-align:left;line-height:1.4;font-size:14px;min-height:37px;font-weight:500;padding:7px 9px;border:0;border-radius:7px;align-items:baseline;overflow-wrap:anywhere}
+.item.current{background:#e4f3ec;color:#0c5843;font-weight:700}
+.item .stamp{flex:none;font:13px Consolas,monospace;color:var(--sub);width:49px}
+.tag{font-size:12px;font-weight:650;color:#105b47;background:#e0f3eb;border-radius:6px;padding:4px 8px}
+.tag.no{color:var(--no);background:#fcebe5}
+footer{display:flex;gap:10px;justify-content:space-between;margin-top:13px;padding:0 4px}
+footer b{font-family:Consolas,monospace;white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.detail{grid-template-columns:1fr 1fr}.panel{padding:15px}.legend{padding:6px 14px 10px}canvas{height:clamp(310px,65vw,480px)}}
+@media (max-width:680px){.detail{grid-template-columns:1fr}.sub,.legend,footer{font-size:12px}main{width:95%;padding:12px 0}h1{font-size:22px}.brand{width:39px;height:39px;border-radius:10px}.pill{padding:4px 8px;font-size:11px}.eyebrow{font-size:10px}.tabs button{padding:6px 14px}nav{gap:8px;margin:11px 0}.grid{gap:10px}#runs{order:3;flex:0 0 100%;height:40px}#navinfo{margin-left:auto}.head,.transport{padding:11px 13px}.head{gap:4px}h2{font-size:16px}.controls{gap:5px}#clock{font-size:12px}#play{min-width:68px}button,#speed{padding:6px 8px;font-size:13px}.legend{gap:6px 11px}#lead{font-size:19px}#note{min-height:0}.room{padding:7px}footer{display:block}canvas{height:clamp(270px,86vw,415px)}}
+@media (max-width:380px){.brand{display:none}.tabs button{padding:6px 11px}#navinfo button{padding:5px 8px}.transport{padding:10px}.legend{font-size:11px}.room b{font-size:14px}.controls{flex-wrap:wrap}#speed{padding:5px 3px}}
+
+#quizStart{background:#e2f5ed;border-color:#9fd6c2;color:#105e4e;padding:5px 11px;font-size:13px;font-weight:650}
+#quiz{width:min(914px,95vw);max-width:95vw;max-height:95dvh;overflow:auto;border:0;border-radius:18px;padding:clamp(12px,2vw,26px);color:var(--ink);box-shadow:0 20px 80px #031e2e35}
+#quiz::backdrop{background:#0a232ddd;backdrop-filter:blur(9px)}
+#quiz h2{font-size:clamp(18px,4vw,25px)}
+#quiz p{margin:10px 0;line-height:1.7;font-size:14px}
+#choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#choices button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px;white-space:normal;min-width:0;background:#f6f9f8;border:2px solid #dae5e1;border-radius:14px}
+#choices button:hover{border-color:#165cd0}
+#choices button:disabled{opacity:1}
+#choices button.yes{border-color:#06705d;color:#055446;background:#e5f7f0}
+#choices button.no{border-color:#be8a80;color:var(--no);background:#fff3ef}
+#choices canvas{width:100%;height:auto;aspect-ratio:1.15;background:white;border-radius:8px}
+#choices span{font-size:13px}
+#quizHint{color:#40565e}
+#quizAnswer{font-weight:600}
+#quiz button:not(.choice){font-size:13px}
+#quiz .split{flex-wrap:wrap}
+@media(max-width:550px){
+ #choices{gap:7px}
+ #choices button{padding:5px;font-size:13px}
+ #choices span{font-size:12px}
+ #quiz p{font-size:13px}
+}
+
+</style>
+</head>
+<body><main>
+<header>
+<div class="row"><div class="brand"><svg viewBox="0 0 42 42" width="34" aria-hidden="true">
+<path d="M8 31V22Q8 16 14 16H29Q34 16 34 10M34 32V27Q34 22 28 22H15Q8 22 8 11" stroke="#a4eed0" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="8" cy="30" r="4" fill="#fff"/><circle cx="34" cy="10" r="4" fill="#fff"/></svg></div>
+<div><div class="eyebrow">COMP0182 &nbsp; / &nbsp; ARENA REPLAY</div><h1>小车场地回放</h1></div></div>
+<div id="mode" class="pill"></div>
+</header>
+<nav aria-label="选择回放">
+<div class="tabs" id="tabs"><button id="one">找水果</button><button id="pair">双车换位</button></div>
+<select id="runs" aria-label="选择已记录的轮次"></select>
+<div id="navinfo"><button id="prev" aria-label="上一轮">←</button><span id="count"></span><button id="next" aria-label="下一轮">→</button></div>
+</nav>
+<div class="grid">
+<section class="stage card">
+<div class="head"><h2 id="scene"></h2><span id="source" class="sub"></span></div>
+<canvas id="arena" role="img" aria-label="地图、记录的车身中心和路线，旁边有文字记录"></canvas>
+<div class="legend"><span><i class="line"></i><span id="lineA">A 车</span></span><span id="lineB"><i class="line b"></i>B 车</span>
+<label><input type="checkbox" id="ref" checked><span id="refText"></span></label>
+<label id="estLab"><input type="checkbox" id="est">定位估计</label>
+<label id="mapLab"><input type="checkbox" id="raster">实测图墙格</label>
+<button id="quizStart" hidden>猜猜车在哪</button>
+<label id="compareLab" hidden><input type="checkbox" id="compare">同场景对照</label></div>
+<div id="comparison" hidden>
+<div class="row"><label for="versus">灰色虚线</label><select id="versus"></select><strong id="delta"></strong></div>
+<div id="contrast"></div></div>
+<div class="transport">
+<div id="axis" aria-hidden="true"></div>
+<input id="progress" aria-label="回放时间" type="range" min="0" step="1" value="0">
+<div class="controls"><button id="play">▶ 播放</button><button id="reset" aria-label="回到开头">↺</button>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select>
+<output id="clock"></output></div>
+</div>
+</section>
+<div class="detail">
+<section class="card panel" aria-label="当前进度">
+<div class="split"><div class="eyebrow" id="policy"></div><span class="tag" id="result"></span></div>
+<h2 id="lead"></h2><p id="note"></p>
+<div id="state"></div><div id="metrics"></div>
+</section>
+<section class="card panel">
+<div class="split"><h2>关键时刻</h2><span class="sub">点击跳转</span></div>
+<div id="focus"></div>
+<div id="events"></div>
+</section>
+</div>
+</div>
+<footer><p id="explain"></p><b id="key"></b></footer>
+</main>
+<dialog id="quiz" aria-labelledby="quizTitle" aria-describedby="quizHint">
+ <div class="split"><div class="eyebrow">定位挑战　/　GAZEBO</div><button id="quizClose">回到回放 ×</button></div>
+ <h2 id="quizTitle">同一圈雷达，小车在哪儿？</h2>
+ <p id="quizHint">蓝点是小车，红点是雷达回波，深色块是测绘图上的墙。两幅图用了同一批数据。看看哪一边的红点更贴墙，再点那幅图。</p>
+ <div id="choices">
+  <button class="choice" id="choice0"><canvas width="880" height="768" aria-hidden="true"></canvas><b>位置 1</b><span>选这里</span></button>
+  <button class="choice" id="choice1"><canvas width="880" height="768" aria-hidden="true"></canvas><b>位置 2</b><span>选这里</span></button>
+ </div>
+ <p id="quizAnswer" role="status"></p>
+ <div class="split"><span class="sub" id="quizCount"></span><button id="quizNext" hidden>换一组 →</button></div>
+</dialog>
+<script type="application/json" id="records">@@RECORDS@@</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("records").textContent), arena=data.arena, sim=data.sim;
+$("compare").checked=Boolean(data.paired);
+const colours=["#165cd0","#c15118"];
+const fruit=x=>({banana:"香蕉",apple:"苹果",strawberry:"草莓"})[x]||x||"未知";
+const sec=n=>(n/1000).toFixed(1)+" s";
+const cm=n=>(n/10).toFixed(1)+" cm";
+const stamp=n=>String(Math.floor(n/60000)).padStart(2,"0")+":"+String(Math.floor(n/1000)%60).padStart(2,"0");
+const ink="#19343b", tau=Math.PI*2;
+const arenaEl=$("arena"),ctx=arenaEl.getContext("2d");
+const bg=document.createElement("canvas");
+let c,dual,other,alternatives=[],group=[],i=0,t=0,playing=false,then,tick,lastEvent=-1,list,buttons;
+const sync=m=>m.policy.endsWith("_sync")||["stop","cbs","barrier","joint","reservation","parking"].includes(m.policy);
+const policy=m=>m.kind==="pair"?(m.algorithmLabel||(m.policy==="detour"?"出口选路":sync(m)?"同步等待":"按进度放行")):
+   ({b1:"短程验收 · 只读第一张",fixed:"采集位置",ordered:"自动选点 · 固定顺序",scout:"自动选点 · 自由顺序"})[m.policy];
+function compare(){
+ other=$("compare").checked?alternatives[$("versus").selectedIndex]:null;
+ $("comparison").hidden=!other;
+ if(!other)return;
+ const diff=c.duration-other.duration;
+ $("delta").textContent=!c.ok||!other.ok?"有中止，不比较用时":Math.abs(diff)<50?"用时相同":
+    "本轮"+(diff<0?"早":"晚")+" "+sec(Math.abs(diff))+" 完成";
+ const result=m=>(m.ok?"完成":"中止")+" "+sec(m.duration)+(dual?" · 最近 "+cm(m.minMm):" · "+m.distance.toFixed(2)+" m");
+ $("contrast").textContent="本轮"+result(c)+"　对照"+result(other)+"。灰色为独立仿真，按各自出发计时。"+(dual?"两轮分别测图和规划，路径可能不同。":"");
+}
+function loadComparisons(){
+ alternatives=sim&&c.case!=null?group.filter(m=>m.case===c.case&&m.policy!==c.policy):[];
+ alternatives.sort((a,b)=>Number(b.ok)-Number(a.ok)||Number(b.policy==="fixed")-Number(a.policy==="fixed"));
+ $("compareLab").hidden=!alternatives.length;
+ $("versus").replaceChildren();
+ for(const m of alternatives)el($("versus"),"option",policy(m));
+ compare();
+}
+let scale,ox,oy,angle=arena.rotation||0,base=arena.origin||[0,0],w,h,dpr;
+function el(parent,tag,text,cls){
+ const e=document.createElement(tag); if(cls)e.className=cls;
+ if(text!=null)e.textContent=text;
+ parent.append(e); return e;
+}
+function project(x,y){
+ const dx=x-base[0],dy=y-base[1];
+ return [ox+scale*(dx*Math.cos(angle)+dy*Math.sin(angle)),oy-scale*(dy*Math.cos(angle)-dx*Math.sin(angle))];
+}
+function place(p){return project(p[0]*.001,p[1]*.001)}
+function line(points,color,width,dash=[],g=ctx){
+ if(points.length<2)return;
+ g.save();g.strokeStyle=color;g.lineWidth=width;g.lineCap="round";g.lineJoin="round";g.setLineDash(dash);
+ g.beginPath();g.moveTo(...points[0]);for(let k=1;k<points.length;k++)g.lineTo(...points[k]);
+ g.stroke();g.restore();
+}
+function text(g,x,y,s,size=12,col=ink,weight=650){
+ g.fillStyle=col;g.font=weight+" "+size+'px "Segoe UI","Microsoft YaHei UI",sans-serif';
+ g.textAlign="center";g.textBaseline="middle";g.fillText(s,x,y);
+}
+function dot(x,y,r,fill,stroke,l=2){
+ ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=fill;ctx.fill();
+ if(stroke){ctx.lineWidth=l;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function badge(x,y,s,col){
+ const size=w<340?10:w<470?11:13;
+ ctx.font='650 '+size+'px "Segoe UI","Microsoft YaHei UI",sans-serif';
+ const width=9+ctx.measureText(s).width;
+ x=Math.max(width/2+3,Math.min(w-width/2-3,x));y=Math.max(11,Math.min(h-12,y));
+ ctx.beginPath();ctx.roundRect(x-width/2,y-10,width,20,5);ctx.fillStyle=col;ctx.fill();
+ text(ctx,x,y,s,size,"white");
+}
+function resize(){
+ const box=arenaEl.getBoundingClientRect();
+ if(box.width<60||box.height<60)return;
+ dpr=Math.min(3,window.devicePixelRatio||1);w=box.width;h=box.height;
+ arenaEl.width=bg.width=Math.ceil(w*dpr);arenaEl.height=bg.height=Math.ceil(h*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const g=bg.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+ let [x,y,X,Y]=sim?arena.boxes[0]:arena.bounds;
+ const padding=w<390?16:24;
+ scale=Math.min((w-2*padding)/(X-x),(h-2*padding)/(Y-y));
+ ox=w/2-(x+X)/2*scale;oy=h/2+(y+Y)/2*scale;
+ g.fillStyle=sim?"#ffffff":"#e3ebe9";g.fillRect(0,0,w,h);
+ if(!sim){
+   const [gx,gy]=arena.bounds;
+   for(const [a,b,n,m] of arena.rows){
+     const [px,py]=project(gx+a*arena.cell,gy+(b+1)*arena.cell);
+     g.fillStyle=m?"#274049":"#f8faf9";
+     g.fillRect(px,py,scale*n*arena.cell+.35,scale*arena.cell+.35);
+   }
+ }else{
+   g.fillStyle="#f3f7f5";g.fillRect(ox+x*scale,oy-Y*scale,(X-x)*scale,(Y-y)*scale);
+ }
+ g.save();g.beginPath();g.rect(ox+x*scale,oy-Y*scale,(X-x)*scale,(Y-y)*scale);g.clip();
+ for(let k=Math.floor(x*2);k<=X*2;k++)line([[ox+k*scale/2,0],[ox+k*scale/2,h]],"#96aaa631",1,[],g);
+ for(let k=Math.floor(y*2);k<=Y*2;k++)line([[0,oy-k*scale/2],[w,oy-k*scale/2]],"#96aaa631",1,[],g);
+ if(sim){
+   for(const [a,b,A,B] of arena.boxes.slice(1)){
+     g.fillStyle="#29434b";g.fillRect(ox+a*scale,oy-B*scale,(A-a)*scale,(B-b)*scale);
+     g.fillStyle="#3b5861";g.fillRect(ox+a*scale,oy-B*scale,(A-a)*scale,3);
+   }
+ }
+ g.restore();
+ if(sim){
+    g.lineWidth=Math.max(4,scale*.05);g.strokeStyle="#29434b";
+    g.strokeRect(ox+x*scale,oy-Y*scale,(X-x)*scale,(Y-y)*scale);
+    if($("raster").checked){
+      g.save();g.translate(ox,oy);g.scale(scale,-scale);g.rotate(-angle);g.translate(-base[0],-base[1]);
+      g.fillStyle="#9457c0a0";
+      const [gx,gy]=arena.bounds;
+      for(const [a,b,n,m] of arena.rows)if(m)g.fillRect(gx+a*arena.cell,gy+b*arena.cell,n*arena.cell,arena.cell);
+      g.restore();
+    }
+ }
+ if(w-(X-x)*scale>124){
+   const s=scale*.25;
+   line([[15,h-24],[15,h-20],[15+s,h-20],[15+s,h-24]],"#718889",1.5,[],g);
+   text(g,15+s/2,h-32,"25 cm",11,"#54696d");
+ }
+ paint();
+}
+// Values are time in ms, map x/y in mm, optional yaw in mrad.
+// Stay on the last sample across gaps, never draw a made-up bridge.
+function sample(track,at){
+ if(!track.length||track[0][0]>at)return null;
+ let lo=0,hi=track.length;
+ while(lo+1<hi){const j=(lo+hi)>>1;if(track[j][0]<=at)lo=j;else hi=j;}
+ const a=track[lo], b=track[lo+1], p=a.slice(1);
+ if(b && b[0]-a[0]<=550 && b[0]!==c.drill?.jump){
+   const u=(at-a[0])/(b[0]-a[0]);
+   for(let j=0;j<2;j++)p[j]+=u*(b[j+1]-p[j]);
+   if(p.length===3){const da=(b[3]-a[3])/1000;p[2]+=1000*u*Math.atan2(Math.sin(da),Math.cos(da))}
+ }
+ return {p,lo,stale:at-a[0]>550};
+}
+function trail(track,v,color,ghost=false){
+ if(!v)return;
+ let poly=[];
+ const flush=()=>{if(!ghost)line(poly,"#ffffffb8",6);line(poly,color,ghost?2.2:3.3,ghost?[5,4]:[])};
+ for(let j=0;j<=v.lo;j++){
+    const r=track[j];
+    if(j&&(r[0]-track[j-1][0]>550||r[0]===c.drill?.jump)){flush();poly=[]}
+    poly.push(place(r.slice(1)));
+ }
+ poly.push(place(v.p));flush();
+}
+function ghostRun(){
+ if(!other)return;
+ const done=t>=other.end;
+ for(const [k,track] of other.tracks.entries()){
+   const v=sample(track,Math.min(t,other.end));
+   if(!v)continue;
+   trail(track,v,"#697981b0",true);
+   if(v.stale)continue;
+   const [x,y]=place(v.p),r=Math.max(8,.083*scale);
+   dot(x,y,r,"#eef1f1df","#65767d",1.8);
+   text(ctx,x,y,done?(other.ok?"✓":"×"):(dual?(k?"B":"A"):"A"),Math.max(11,r),"#52656a");
+ }
+}
+function bot(v,k){
+ if(!v)return;
+ const [x,y]=place(v.p), hue=colours[k], radius=Math.max(9,.098*scale),yaw=v.p[2];
+ ctx.save();ctx.translate(x,y);
+ if(v.stale)ctx.globalAlpha=.5;
+ ctx.rotate(yaw===undefined?0:angle-yaw/1000);
+ if(yaw!==undefined){
+   const a=.15*scale;
+   ctx.beginPath();ctx.rect(-a,-a,2*a,2*a);ctx.strokeStyle=hue+"80";ctx.setLineDash([3,3]);ctx.lineWidth=1.1;ctx.stroke();ctx.setLineDash([]);
+   ctx.beginPath();ctx.moveTo(radius*.3,-radius*.53);ctx.lineTo(radius*1.77,0);ctx.lineTo(radius*.3,radius*.53);ctx.fillStyle=hue;ctx.fill();
+ }
+ dot(0,0,radius,"#fff",hue,2.2);
+ dot(0,0,radius-2,hue);
+ ctx.restore();text(ctx,x,y,dual?(k?"B":"A"):"A",Math.min(15,radius*1.18),"#fff",750);
+}
+function overlay(){
+ if(!dual){
+   if(c.drill&&t>=c.drill.jump){
+     const series=c.tracks[0],n=series.findIndex(row=>row[0]===c.drill.jump);
+     if(n>0){
+       const a=place(series[n-1].slice(1)),b=place(series[n].slice(1));
+       line([a,b],"#cb4d24",4,[3,3]);badge(a[0],a[1]+40,"后移 12 cm","#aa3518");
+     }
+   }
+   for(let room=1;room<=3;room++){
+     const s=c.signs.find(z=>z[1]===room&&z[0]<=t);
+     if(sim){
+       const [a,b]=[ox+arena.cards[room-1]*scale,oy-1.28*scale];
+       if(s&&t-s[0]<1800){
+         const frame=sample(c.tracks[0],s[0]);
+         if(frame&&!frame.stale){
+           const [xx,yy]=place(frame.p);
+           ctx.save();ctx.globalAlpha=1-(t-s[0])/1800;
+           ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(a-.1*scale,b);ctx.lineTo(a+.1*scale,b);
+           ctx.fillStyle="#04a76d44";ctx.fill();
+           line([[xx,yy],[a,b]],"#058054",1.7,[3,4]);ctx.restore();
+         }
+       }
+       badge(a,Math.max(12,b-5),s?(scale<110?fruit(s[2]):"B"+room+"  "+fruit(s[2])):"B"+room,s?"#076958":"#344e56");
+     }
+     const v=c.views[room];
+     if(!v||!$("ref").checked)continue;
+     const [x,y]=place(v),from=c.original[room]?place(c.original[room]):null;
+     if(from){
+       line([from,[x,y]],"#657972",1.8,[3,3]);dot(...from,4,"#fff","#768784",1.4);
+     }
+     const a=angle-v[2]/1000;
+     line([[x,y],[x+.068*scale*Math.cos(a),y+.068*scale*Math.sin(a)]],"#167460",2);
+     dot(x,y,5,s?"#0f775d":"#fff","#167460",2);
+     const car=sample(c.tracks[0],t);
+     const offset=room===3?19:room===1?-19:0;
+     if(!car||Math.hypot(place(car.p)[0]-x-offset,place(car.p)[1]-y-17)>29)
+       badge(x+offset,y+17,"B"+room,s?"#096a58":"#486760");
+   }
+ }else{
+   if($("ref").checked){
+     c.plan.forEach((path,k)=>{
+        const pts=path.map(place);
+        line(pts,colours[k]+"92",2,[4,5]);for(const xy of pts)dot(...xy,3,"#fff",colours[k],1.3);
+     });
+   }
+   c.plan.forEach((path,k)=>{
+     const [x,y]=place(path[0]);
+     badge(x+(k?-1:1)*29,y+(k?-1:1)*25,"S"+(k+1),colours[k]);
+   });
+ }
+}
+function paint(){
+ if(!c||!scale||!bg.width||!bg.height)return;
+ ctx.drawImage(bg,0,0,w,h);
+ const vs=c.tracks.map(track=>sample(track,t));
+ overlay();
+ ghostRun();
+ c.tracks.forEach((track,k)=>trail(track,vs[k],colours[k]));
+ if(dual&&vs.every(v=>v&&!v.stale)){
+   const pts=vs.map(v=>place(v.p));
+   line(pts,"#405a6888",1.3,[3,6]);
+   if(Math.abs(t-c.minAt)<700)badge((pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2,"最近 "+cm(c.minMm),ink);
+ }
+ vs.forEach(bot);
+ if(c.tf&&$("est").checked){
+   c.tf.forEach((track,k)=>{
+      const r=sample(track,t);if(!r||r.stale)return;
+      const [x,y]=place(r.p);
+      const mark=colours[k];dot(x,y,Math.max(12,.145*scale),"#0000",mark,1);
+      line([[x-4,y],[x+4,y]],"#15262e",2);line([[x,y+4],[x,y-4]],"#15262e",2);
+   });
+ }
+ if(vs.some(v=>v?.stale)&&t<c.end-100)badge(w/2,h-20,"轨迹缺帧 · 已暂停插值","#a73924");
+}
+
+function detail(e){
+ const [when,who,action,info]=e;
+ const a=who==="pair"?"双车":who+" 车", s=String(info), j=s.split(" ")[0];
+ if(action==="choice")return "出门后选定路线 "+(s.split(" ")[1]||"");
+ if(action==="wait"){
+    const p=s.match(/^(\d+) needs ([AB]) (\d+)/);
+    return p?a+"等待 "+p[2]+" 车完成第 "+p[3]+" 段":a+"等待放行";
+ }
+ if(action==="sign")return "在 B"+who+" 读牌"+(t>=when?" · "+fruit(info):"");
+ const terms={
+   delay:a+"延迟 "+j+" 秒出发",move:a+"进入第 "+j+" 段",verify:a+"核对到位",
+   arrived:a+"完成第 "+j+" 段",parked:a+"已到终点",hold_done:a+"结束停留",
+   abort:"中止任务，检查停车反馈",stop_observed:"轮速反馈已降低",stop_unconfirmed:"未能确认停车",
+   slip:"仿真车后移 12 cm",alarm:"雷达连续告警，取消导航",stopped:"已核实停车反馈，关闭导航",
+   start:"记录开始",finish:c.drill?"定位已恢复，保持停车":c.ok?"记录结束 · 任务通过":"记录结束 · 未通过",closest:"两车最近 · "+cm(c.minMm),
+   waiting:a+"正在等待",hold:a+"原地停留"
+ };
+ return terms[action]||a+" · "+action;
+}
+function button(container,text,when){
+ const b=el(container,"button",text);
+ b.addEventListener("click",()=>{pause();jump(when,true)});return b;
+}
+const activeRelay=m=>!!m.algorithmLabel||/^(?:doors|relay|relay_map|detour)(?:_sync)?$/.test(m.policy);
+const releasedEarly=e=>e?.[2]==="move"&&Number.parseInt(e[3])>1+Number(e[3].match(/after [AB] (\d+)/)?.[1]);
+function waitTime(events,agent,until){
+ let sum=0,since=null;
+ for(const [ms,k,act] of events){
+   if(ms>until)break;
+   if(act==="abort")return sum+(since==null?0:ms-since);
+   if(agent!==k)continue;
+   if(act==="wait"&&since==null)since=ms;
+   if(since!=null&&["move","hold_done","delay"].includes(act)){
+      sum+=ms-since;since=null;
+   }
+ }
+ return sum+(since==null?0:until-since);
+}
+function timeline(){
+ list=[[0,"","start",""]];
+ if(dual){
+   list.push(...c.events,[c.minAt,"","closest",""]);
+ }else{
+   if(c.drill)list.push([c.drill.jump,"","slip",""],[c.drill.alarm,"","alarm",""],[c.drill.stop,"","stopped",""]);
+   for(const [ms,room,name] of c.signs)list.push([ms,room,"sign",name]);
+ }
+ list.push([c.end,"","finish",""]);
+ list.sort((a,b)=>a[0]-b[0]);
+ $("events").replaceChildren();$("axis").replaceChildren();$("focus").replaceChildren();
+ buttons=[];
+ list.forEach((e,j)=>{
+    const [ms,who,a]=e;
+    const b=button($("events"),"",ms);b.className="item";
+    el(b,"span",stamp(ms),"stamp");
+    const txt=el(b,"span",detail(e));buttons.push({b,txt});
+    if(["move","sign","wait","abort","closest","slip","alarm","stopped"].includes(a)){
+      const pin=el($("axis"),"i");pin.style.left=ms/c.end*100+"%";
+      if(["wait","abort","closest","slip","alarm"].includes(a))pin.className="warn";
+    }
+ });
+ if(dual){
+    const waits=c.events.filter(e=>e[2]==="wait");
+    if(c.delay>0)button($("focus"),"延迟起步",0);
+    const early=c.events.find(releasedEarly);
+    if(early)button($("focus"),"先走一段",early[0]);
+    if(waits.length)button($("focus"),"看看谁在等",waits[0][0]);
+    button($("focus"),"最近一刻",c.minAt);
+ }else{
+    if(c.drill){
+       button($("focus"),"发生位移",c.drill.jump);
+       button($("focus"),"取消导航",c.drill.alarm);
+    }
+    for(const [ms,room] of c.signs)button($("focus"),"读 B"+room,ms);
+ }
+ const abort=list.find(e=>e[2]==="abort");
+ button($("focus"),c.drill?"定位恢复":c.ok?"到达终点":"查看失败",abort?abort[0]:c.end);
+ lastEvent=-1;
+}
+function metric(name,value){
+ const box=el($("metrics"),"div",null,"metric");el(box,"span",name);return el(box,"span",value,"mval");
+}
+function explainFailure(){
+ if(/door margin/.test(c.reason)){
+    const m=String(c.reason).match(/([AB]) door margin ([\d.-]+) m/);
+    return (m?m[1]+" 车估计的带余量车身距墙 "+(Number(m[2])*1000).toFixed(1)+" mm。":"估计的车身余量不足。")+
+      (c.tf?"可对照定位估计和实测图墙格。":"请核对实测图与实际门口位置。");
+ }
+ if(/fresh map TF/.test(c.reason))return "定位或里程计更新不及时，已中止。请检查反馈时间。";
+ if(/Nav2 did not succeed/.test(c.reason))return "Nav2 没能确认抵达目标。请查看本轮导航日志。";
+ if(/left segment/.test(c.reason))return "位置估计偏离了计划路段，控制器中止换位。";
+ return c.reason||"记录提前结束，原因请查原始日志。";
+}
+function changeStory(j,force){
+ if(j===lastEvent&&!force)return;
+ lastEvent=j;
+ buttons.forEach(({b,txt},k)=>{
+    b.classList.toggle("current",k===j);
+    if(list[k][2]==="sign")txt.textContent=detail(list[k]);
+ });
+ const box=$("events");
+ box.scrollTop=buttons[j].b.offsetTop-box.clientHeight/2+buttons[j].b.offsetHeight/2;
+ $("state").replaceChildren();$("metrics").replaceChildren();
+ let lead,note;
+ if(dual){
+   const by=["A","B"].map(k=>c.events.filter(e=>e[0]<=t&&(e[1]===k||e[1]==="pair")).at(-1));
+   const waiting=by.find(e=>e&&e[2]==="wait"), abort=c.events.find(e=>e[0]<=t&&e[2]==="abort");
+   const near=list[j][2]==="closest";
+   const early=by.find(releasedEarly);
+   const check=by.find(e=>e?.[2]==="verify"||e?.[2]==="parked");
+   lead=abort?"两车中止换位":near?"这是两车最接近的一刻":waiting?detail(waiting):by.some(e=>e?.[2]==="delay")?"B 车还没出发":
+        early?early[1]+" 车可以先走下一段":check?detail(check):
+        by.every(e=>e&&e[2]==="move")?"两车都已获准行驶":"等待下一次到位反馈";
+   note=c.policy==="parking"?"One robot moves at a time. The first robot waits at a holding point while the second passes.":
+        c.policy==="reservation"?"The second route respects the first robot’s reservations. Both robots must complete the current phase before the next one.":
+        c.policy==="doors_cbs"?"CBS resolves route conflicts using time-expanded A*. Robots can start their next segments independently once the required space is clear.":
+        sync(c)?"同步对照组。每段结束都要等双方就位，才能进入下一段。":
+        waiting?"下一段需要用到另一辆车经过的空间。收到对方到位反馈才放行。":
+        early?"下一段与对方还在用的路段隔得够远，可以提前放行。遇到冲突仍要等。":
+        "虚线是计划，实线是已走过的轨迹。两段路有冲突时，后车要等前车让出空间。";
+   if(c.choice&&c.events.some(e=>e[2]==="choice"&&t>=e[0]&&t<e[0]+6000)){
+     const q=c.choice;
+     note="根据首段实测进度，选了 "+q.number+" 号路线。各方案预计剩余用时 "+q.estimates_s.join(" / ")+" 秒。仍逐段核对到位反馈。";
+   }
+   if(abort)note=explainFailure();
+   if(near&&!abort)note="虚线连接两个车身中心。这里给的是同步采样距离，不代表两车外壳间的净空。";
+   by.forEach((e,k)=>{
+     const v=el($("state"),"div",null,"vehicle");el(v,"b",k?"B":"A","id");
+     const q=el(v,"div");
+     el(q,"span",e?detail(e).replace(/^[AB] 车/,""):"准备出发",e?.[2]==="wait"?"wait":"");
+     if(e?.[2]==="move"){
+       const m=e[3].match(/after ([AB]) (\d+)/);
+       if(m)el(q,"small","放行时 "+m[1]+" 车"+(m[2]==="0"?"尚未完成首段":"已完成 "+m[2]+" 段"));
+     }
+   });
+   metric("当前中心距","—").id="gap";
+   metric("全程最近中心距",cm(c.minMm));
+   if(activeRelay(c))for(const k of ["A","B"]){
+     const val=metric(k+" 车累计让行","—");
+     val.id="wait"+k;
+     val.parentNode.title="仅累计等待同伴放行的时间。起步延迟、转向和核对停车单独处理。";
+   }
+ }else if(c.drill){
+   const d=c.drill;
+   lead=t<d.jump?"停得下来吗？":t<d.alarm?"仿真车突然向后偏了 12 cm":t<d.stop?"连续四帧异常，取消导航":
+       t<d.recovered?"已停车，重新核对位置":"已恢复定位，等待重新预览";
+   note="仿真中直接改变模型位置，模拟里程计未及时反映的偏移。定位算法拿不到真值。";
+   if(t>=d.alarm)note="已收到取消回执和低轮速反馈。告警用时按仿真采样计，不能当作物理刹停时间。";
+   if(t>=d.recovered)note="重新定位已与仿真真值核对。没有继续发车，也没有把这轮算进 B1 通过次数。";
+   metric("位移至雷达告警",t>=d.alarm?((d.alarm-d.jump)/1000).toFixed(2)+" s":"—");
+   metric("恢复后误差",t>=d.recovered?(d.mm/10).toFixed(1)+" cm · "+d.deg+"°":"—");
+ }else{
+   const known=c.signs.filter(s=>s[0]<=t), current=c.order[known.length];
+   const q=el($("state"),"div",null,"rooms");
+   for(const n of (c.policy==="b1"?[1]:[1,2,3])){
+     const sig=known.find(s=>s[1]===n);
+     const found=known.length===3&&sig&&sig[2]===c.target&&c.chosen==="room_"+n;
+     const room=el(q,"div",null,"room"+(found?" chosen":sig?" seen":""));
+     el(room,"span","B"+n);el(room,"b",sig?fruit(sig[2]):"待识别");
+     el(room,"small",sig?"ID "+sig[3]+" · "+sig[4]+" 帧":"未读牌");
+   }
+   if(c.policy==="b1"){
+     lead=known.length?"已读到"+fruit(known[0][2])+"，核对停车":"先到 B1，停稳再读第一张牌";
+     note="这段只核对定位、出发、停车和连续读牌。不会继续去 B2、B3 或停车房。";
+   }else if(current){
+     lead="找"+fruit(c.target)+" · 下一张是 B"+current;
+     const num=c.offsets["B"+current], winner=c.options["B"+current]?.find(a=>a.cm===num);
+     if(winner){
+       note=(num?"沿原视线后退 "+num+" cm 读牌。":"保留原观察点。")+"预计牌子是原大小的 "+Math.round(winner.image_ratio*100)+"%，转身还剩 "+(winner.turn_spare_m*100).toFixed(1)+" cm 余量。";
+     }else note="使用采集时的观察位置。进房前仍需读齐三张牌，不能只靠记住上一次的水果位置。";
+     if(known.some(s=>s[2]===c.target))note="已经看见"+fruit(c.target)+"，还要读完其余牌子。"+note;
+   }else{
+     lead=c.chosen?"三张读完，目标是 P"+c.chosen.slice(-1):"已读完三张牌";
+     note="按本轮看到的标记选房间。每张牌都要有至少三帧新图像支持。";
+   }
+   metric("确认读牌",known.length+" / "+c.order.length);
+   metric("读牌顺序",c.order.join(" → "));
+ }
+ if(t>=c.end&&!c.drill){
+   lead=!c.ok?"本轮没有完成":dual?"两车完成换位":c.policy==="b1"?"B1 短程通过 · "+fruit(c.signs[0][2]):"在 P"+c.chosen.slice(-1)+" 停车 · "+fruit(c.target);
+   note=c.ok&&c.policy==="b1"?"完成了第一段，完整找水果任务需单独验收。"+(sim?"":"请用现场录像核实停车。"):c.ok?(sim?"任务记录与 Gazebo 独立位置记录核对通过。":"程序记录为完成。请再用现场录像确认车身、房间和停车。"):
+     explainFailure();
+ }
+ $("lead").textContent=lead;$("note").textContent=note;
+}
+function jump(ms,force=false){
+ t=Math.min(c.end,Math.max(0,ms));$("progress").value=Math.round(t);
+ $("clock").textContent=stamp(t)+" / "+stamp(c.end);
+ $("progress").setAttribute("aria-valuetext",sec(t));
+ let j=0;while(j+1<list.length&&list[j+1][0]<=t)j++;
+ changeStory(j,force);
+ if(!playing)$("play").textContent=t>=c.end?"↻ 重播":"▶ 播放";
+ if(dual){
+   const [a,b]=c.tracks.map(track=>sample(track,t));
+   $("gap").textContent=(!a||!b||a.stale||b.stale)?"—":cm(Math.hypot(a.p[0]-b.p[0],a.p[1]-b.p[1]));
+   if(activeRelay(c))for(const k of ["A","B"])$("wait"+k).textContent=sec(waitTime(c.events,k,t));
+ }
+ paint();
+}
+function pause(){playing=false;cancelAnimationFrame(tick);$("play").textContent=t>=c.end?"↻ 重播":"▶ 播放"}
+function advance(now){
+ if(!playing)return;
+ jump(t+Math.min(now-then,250)*Number($("speed").value));then=now;
+ if(t>=c.end)pause();else tick=requestAnimationFrame(advance);
+}
+function toggle(){
+ if(playing)return pause();
+ if(t>=c.end)jump(0);
+ playing=true;then=performance.now();$("play").textContent="Ⅱ 暂停";tick=requestAnimationFrame(advance);
+}
+function select(index,initial=false){
+ i=index;c=group[i];dual=c.kind==="pair";t=0;pause();
+ $("ref").checked=true;$("lineB").hidden=!dual;$("lineA").textContent=dual?"A 车":"车身中心";
+ $("runs").selectedIndex=i;$("count").textContent=(i+1)+" / "+group.length;
+ $("prev").disabled=i===0;$("next").disabled=i+1===group.length;
+ $("quizStart").hidden=!c.quiz;
+ $("progress").max=c.end;
+ $("result").className=c.ok||c.drill?"tag":"tag no";
+ $("result").textContent=(c.drill?"恢复通过":c.ok?"完成":"中止")+" · "+sec(c.duration??c.end);
+ $("scene").textContent=c.drill?"位移演练 · 停车后找回位置":dual?"S1 ⇄ S2 对角换位":c.policy==="b1"?"A → B1 短程验收":"看完三张牌，找到"+fruit(c.target);
+ if(dual&&!sim)$("scene").textContent="S1 ⇄ S2 双车换位";
+ $("policy").textContent=c.drill?"仅仿真 · 取消并重新定位":policy(c)+(dual&&c.delay?" · B 车延迟 "+c.delay+" 秒":"");
+ if(c.bothMaps)$("policy").textContent+=" · 两车同场取图";
+ $("refText").textContent=dual?"计划路线":"观察点与原位置";
+ $("estLab").hidden=!c.tf;$("mapLab").hidden=!sim;
+ $("est").checked=!!c.tf&&!c.ok;$("raster").checked=dual&&!c.ok;
+ $("key").title=c.record||"";$("source").textContent=sim?"Gazebo 真值 · 模拟秒":"TF 位置估计 · 经过秒数";
+ $("explain").textContent=sim?
+    "隔离仿真，场地由组内地图近似重建。轨迹来自 Gazebo 采样，帧间插值。绿色示意读牌时的视线。紫色表示地图墙格。":
+    "现场记录，位置与间距来自 TF 估计。轨迹间隔超过 0.55 秒时断开。请以现场录像核实实际位置与停车情况。";
+ if(c.bothMaps)$("explain").textContent+=" 两辆车同时在场，保留任一张代价图中的障碍，未删除同伴回波。";
+ $("key").textContent="MAP  "+data.map;
+ loadComparisons();timeline();resize();
+ // A standalone practice clip shows the whole run, including the drive to B1.
+ let start=0;
+ if(initial){
+   if(c.drill)start=c.drill.jump;
+   else if(dual)start=Math.max(0,c.minAt-1500);
+   else if(!sim||data.clips.length>1)start=(c.signs[0]?.[0]||0)+100;
+ }
+ jump(start,true);
+}
+function tab(k,initial=false){
+ group=data.clips.filter(a=>a.kind===k);
+ for(const q of ["one","pair"])$(q).setAttribute("aria-pressed",String(q===k));
+ $("runs").replaceChildren();
+ group.forEach((m,j)=>el($("runs"),"option",String(j+1).padStart(2,"0")+"   "+m.label+(m.ok||m.drill?"":" · 中止")));
+ select(0,initial);
+}
+$("mode").textContent=sim?"仿真回放":"真车记录";
+$("tabs").hidden=new Set(data.clips.map(c=>c.kind)).size<2;
+$("one").onclick=()=>tab("one");$("pair").onclick=()=>tab("pair");
+$("runs").onchange=e=>select(e.target.selectedIndex);
+$("prev").onclick=()=>select(i-1);$("next").onclick=()=>select(i+1);
+$("play").onclick=toggle;$("reset").onclick=()=>{jump(0);pause()};
+$("progress").oninput=e=>{jump(+e.target.value);pause()};
+$("raster").onchange=resize;$("est").onchange=paint;$("ref").onchange=paint;
+$("compare").onchange=$("versus").onchange=()=>{compare();paint()};
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+document.addEventListener("keydown",e=>{
+ if($("quiz").open||e.target.closest('input,button,select')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==="Space"){e.preventDefault();toggle()}
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();pause();jump(t+(e.key==="ArrowRight"?1000:-1000))}
+});
+// A recorded scan projected under the best and the next distinct estimate.
+// No synthetic rival, map mutation, HTTP request, or command to ROS.
+const trials=sim?data.clips.filter(m=>m.quiz):[];
+// On a multi-run page, avoid repeating the same start when a library of
+// recorded placements is available. First question belongs to this run.
+let deck;
+let question,correct;
+function drawChoice(canvas,o){
+ const g=canvas.getContext("2d");
+ const [a,b,A,B]=arena.boxes[0],x=canvas.width/2,y=canvas.height/2;
+ const s=Math.min((canvas.width-84)/(A-a),(canvas.height-84)/(B-b));
+ function point(p){
+  const dx=p[0]/1000-base[0],dy=p[1]/1000-base[1];
+  return [x+s*(dx*Math.cos(angle)+dy*Math.sin(angle)),y-s*(dy*Math.cos(angle)-dx*Math.sin(angle))];
+ }
+ g.clearRect(0,0,canvas.width,canvas.height);
+ g.save();g.translate(x,y);g.scale(s,-s);g.rotate(-angle);g.translate(-base[0],-base[1]);
+ const [gx,gy]=arena.bounds,r=arena.cell;
+ for(const [u,v,n,m] of arena.rows){
+    g.fillStyle=m?"#233d48":"#e6f0ed";
+    g.fillRect(gx+u*r,gy+v*r,r*n+.001,r+.001);
+ }
+ g.restore();
+ const [px,py]=point(o.pose);
+ o.points.forEach((p,j)=>{
+   const [hx,hy]=point(p);
+   if(j%9===0)line([[px,py],[hx,hy]],"#2766b545",2,[],g);
+   g.beginPath();g.arc(hx,hy,4.4,0,tau);g.fillStyle="#ff5935";g.fill();
+ });
+ g.save();g.translate(px,py);g.rotate(angle-o.pose[2]/1000);
+ g.beginPath();g.arc(0,0,21,0,tau);g.fillStyle=colours[0];g.fill();g.lineWidth=4;g.strokeStyle="white";g.stroke();
+ g.beginPath();g.moveTo(13,0);g.lineTo(-6,10);g.lineTo(-6,-10);g.fillStyle="#fff";g.fill();g.restore();
+}
+function puzzle(run){
+ pause();
+ if(trials.includes(run))deck=arena.exercises?.length?[run,...arena.exercises.map(quiz=>({quiz}))]:trials;
+ question=deck.indexOf(run);
+ if(question<0)return;
+ const {options,excluded}=run.quiz;
+ correct=Math.random()<.5?0:1;
+ $("quizAnswer").textContent="试着找一道墙，看看红点有没有穿到墙后面。";
+ $("quizNext").hidden=true;
+ $("quizCount").textContent="记录 "+(question+1)+" / "+deck.length+" · "+options[0].points.length+" 个回波"+(run.quiz.index?" · 摆位 "+run.quiz.index:" · 本轮");
+ for(let j=0;j<2;j++){
+    const button=$("choice"+j);
+    button.disabled=false;button.className="choice";
+    button.querySelector("span").textContent="选这里";
+    drawChoice(button.querySelector("canvas"),options[+(j!==correct)]);
+    button.onclick=()=>{
+      for(let k=0;k<2;k++){
+        const item=$("choice"+k),v=options[+(k!==correct)];
+        item.disabled=true;item.classList.add(k===correct?"yes":"no");
+        item.querySelector("span").textContent="贴墙 "+v.fit+"% · 偏差 "+cm(v.distance);
+      }
+      $("quizAnswer").textContent=(j===correct?"猜对了！":"是位置 "+(correct+1)+"。")+
+         "较近候选与仿真起点相差 "+cm(options[0].distance)+"，朝向差 "+options[0].angle+"°。"+
+         (excluded?"当时还用门牌方向排除了 "+excluded+" 个候选。":"")+
+         (run.quiz.verified?"这次定位通过。程序还核对了穿墙、两批一致性和定位反馈。":
+         "这次程序没有写入位置。仿真真值只在事后评分时可见，当时的线索不足以通过检查。");
+      $("quizNext").hidden=deck.length<2;
+      $(deck.length>1?"quizNext":"quizClose").focus({preventScroll:true});
+    };
+ }
+ if(!$("quiz").open)$("quiz").showModal();
+ $("quiz").scrollTop=0;
+}
+$("quizStart").onclick=()=>puzzle(c);
+$("quizClose").onclick=()=>$("quiz").close();
+$("quizNext").onclick=()=>puzzle(deck[(question+1)%deck.length]);
+function openStory(){
+ if($("quiz").open)$("quiz").close();
+ const key=location.hash.slice(1);
+ let run;
+ if(key==="guess")run=trials[0];
+ if(!run&&key==="guess"&&arena.exercises?.length){tab(data.clips[0].kind,true);deck=arena.exercises.map(quiz=>({quiz}));puzzle(deck[0]);return}
+ if(key==="b3")run=data.clips.find(m=>m.kind==="one"&&m.signs.some(e=>Number(e[1])===3)&&m.policy==="ordered")||
+    data.clips.find(m=>m.kind==="one"&&m.signs.length>=3);
+ if(key==="delay")run=data.clips.find(m=>m.kind==="pair"&&m.ok&&m.delay&&m.events.some(releasedEarly));
+ if(key==="both")run=data.clips.find(m=>m.kind==="pair"&&m.bothMaps&&m.ok&&!m.policy.endsWith("_sync"));
+ if(key==="stop")run=data.clips.find(m=>m.kind==="pair"&&!m.ok);
+ if(key==="slip")run=data.clips.find(m=>m.drill);
+ tab((run||data.clips[0]).kind,!run);
+ if(!run)return;
+ select(group.indexOf(run));
+ if(key==="guess"){puzzle(run);return}
+ if((key==="b3"||key==="delay"||key==="both")&&alternatives.length){$("compare").checked=true;compare()}
+ if(key==="both")jump(c.minAt,true);
+ if(key==="slip")jump(c.drill.alarm,true);
+ if(key==="stop")jump(c.end,true);
+ if(key==="delay")jump(c.events.find(releasedEarly)[0],true);
+ if(key==="b3")jump((c.signs.find(e=>Number(e[1])===3)||c.signs[2])[0],true);
+}
+window.addEventListener("hashchange",openStory);
+openStory();
+</script>
+</body></html>

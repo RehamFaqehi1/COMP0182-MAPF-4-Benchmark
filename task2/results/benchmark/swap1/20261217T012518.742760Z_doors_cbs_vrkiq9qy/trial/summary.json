@@ -1,0 +1,190 @@
+{
+  "mode": "SIM",
+  "strategy": "doors_cbs",
+  "robots": {
+    "A": "tb_exam",
+    "B": "tb_peer"
+  },
+  "minimum_m": 0.3111269837220809,
+  "recorded_utc": "2026-12-17T01:27:26+00:00",
+  "details": {
+    "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+    "relay": {
+      "reachable": 21,
+      "concurrent": 5,
+      "minimum_m": 0.4161269837220809,
+      "swept_m": 0.4230298433515217,
+      "phases": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "needs": {
+        "A": [
+          0,
+          0,
+          3,
+          3,
+          3,
+          3
+        ],
+        "B": [
+          0,
+          0,
+          2,
+          4,
+          5,
+          5
+        ]
+      }
+    },
+    "delay_b_step": null,
+    "delay_s": 0.0,
+    "fault": null,
+    "observe_sim": true,
+    "domain": "46",
+    "field_checks": true,
+    "compact": true,
+    "search": {
+      "centre": {
+        "moves": 5,
+        "expanded": 2,
+        "candidates": 81
+      },
+      "doors": {
+        "A": {
+          "turn_at": [
+            -0.2516666666666669,
+            -0.6216666666666668
+          ],
+          "spare_m": 0.07532926782829884,
+          "options": 844,
+          "heading_correction_deg": -0.18108702428588802
+        },
+        "B": {
+          "turn_at": [
+            -1.0683333333333334,
+            0.6949999999999998
+          ],
+          "spare_m": 0.06019393563559858,
+          "options": 423,
+          "heading_correction_deg": 0.07429498380233221
+        }
+      },
+      "moves": 9,
+      "cbs": {
+        "low_calls": 4,
+        "low_expanded": 49,
+        "conflicts": 1,
+        "expanded": 2
+      },
+      "planner_elapsed_s": 6.170883383001637,
+      "both_maps": {
+        "ages_s": {
+          "A_map": 0.9,
+          "A_pose": -0.082,
+          "B_map": 0.0,
+          "B_pose": -0.088
+        },
+        "blocked_only_a": 18,
+        "blocked_only_b": 6
+      },
+      "plan_s": 6.554208273002587
+    },
+    "scene": "team wall approximation, example starts only",
+    "doors": true,
+    "solver": "cbs",
+    "feedback_timing": {
+      "profile": "swap_v3",
+      "wall_cap_s": 1.2,
+      "max_wall_gap_s": {
+        "A_odom": 0.27305,
+        "B_odom": 0.31153,
+        "A_scan": 0.31146,
+        "B_scan": 0.42318
+      },
+      "extended_checks": {}
+    },
+    "controller_mps": {
+      "tb_exam": 0.07,
+      "tb_peer": 0.07
+    },
+    "pivot_goal_m": 0.01,
+    "pivot_yaw_rad": 3.141592653589793,
+    "bay_stop": {
+      "tb_exam": {
+        "xy_m": 0.02,
+        "yaw_rad": 0.1
+      },
+      "tb_peer": {
+        "xy_m": 0.02,
+        "yaw_rad": 0.1
+      }
+    },
+    "max_track_error_m": {
+      "A": 0.013735693365710372,
+      "B": 0.010972136096938047
+    },
+    "min_wall_m": {
+      "A": 0.04769121417443471,
+      "B": 0.04318047609705221
+    }
+  },
+  "success": true,
+  "reason": "",
+  "duration_s": 124.2,
+  "sim_origin_ns": 84200000000,
+  "tf": {
+    "samples": 1242,
+    "min_m": 0.4203581481956828,
+    "min_at_s": 44.1,
+    "max_gap_s": 0.2,
+    "last_s": 124.2,
+    "distance_m": {
+      "A": 2.664117829718537,
+      "B": 2.4080825471877296
+    },
+    "clearance_kept": true,
+    "end_error_m": {
+      "A": 0.017488912065125452,
+      "B": 0.017445948727800042
+    }
+  },
+  "gazebo": {
+    "samples": 1241,
+    "min_m": 0.4236800970763829,
+    "min_at_s": 44.6,
+    "max_gap_s": 0.2,
+    "last_s": 124.1,
+    "distance_m": {
+      "A": 2.6273061596454363,
+      "B": 2.351836654896819
+    },
+    "clearance_kept": true,
+    "end_error_m": {
+      "A": 0.02047850410151772,
+      "B": 0.030447889854557635
+    }
+  }
+}

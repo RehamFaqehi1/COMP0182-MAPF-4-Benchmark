@@ -1,0 +1,41 @@
+t_s,agent,event,detail
+0.057317,A,exit_heading,+7.50 deg
+0.069064,B,exit_heading,-5.49 deg
+0.077134,A,move,1 after B 0
+0.085838,B,move,1 after A 0
+24.490778,A,verify,1
+24.82855,A,arrived,1
+24.837115,A,move,2 after B 0
+28.491537,B,verify,1
+28.891992,B,arrived,1
+28.901544,B,move,2 after A 1
+47.340027,A,verify,2
+47.454311,A,arrived,2
+47.465132,A,wait,3 needs B 2
+57.153319,B,verify,2
+57.461741,B,arrived,2
+57.472322,B,wait,3 needs A 3
+57.482666,A,move,3 after B 2
+80.178344,A,verify,3
+80.566946,A,arrived,3
+80.576861,B,hold_done,3
+80.58621,A,move,4 after B 3
+80.61248,B,move,4 after A 3
+101.367243,A,verify,4
+101.764522,A,arrived,4
+101.774033,A,move,5 after B 3
+105.826672,B,verify,4
+106.076161,B,arrived,4
+106.099482,B,move,5 after A 4
+120.55715,A,verify,5
+121.004536,A,arrived,5
+121.011727,A,move,6 after B 4
+132.259111,B,verify,5
+132.568541,B,arrived,5
+132.578413,B,move,6 after A 5
+155.461336,A,verify,6
+155.830281,A,arrived,6
+155.839589,A,parked,6
+165.13342,B,verify,6
+165.18955,B,arrived,6
+165.197654,B,parked,6

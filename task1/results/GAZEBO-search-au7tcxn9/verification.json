@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "rmw": "rmw_fastrtps_cpp",
+  "engine": "Gazebo Classic",
+  "world": "team-wall approximation",
+  "side": "left",
+  "shift_cm": 0,
+  "jitter": null,
+  "place_cm": null,
+  "policy": "ordered",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "expected_ids": [
+    42,
+    7,
+    23
+  ],
+  "expected_room": "room_1",
+  "target": "strawberry",
+  "turns": true,
+  "bay": "a2",
+  "locate_error_m": 0.01548086606614446,
+  "locate_error_deg": 0.09627794001155474,
+  "locate_s": 3.364,
+  "start_check": {
+    "pose": [
+      -1.652,
+      -0.4431,
+      1.0415
+    ],
+    "tf_samples": 19,
+    "tf_span_s": 0.612,
+    "camera_stamps_ns": [
+      16189000000,
+      16254000000,
+      16389000000
+    ],
+    "localisation": {
+      "samples": 5,
+      "worst_streak": 0,
+      "longest_drift": 0,
+      "stamp_ns": 16483000000,
+      "wall_fraction": 0.9917,
+      "score": 0.9127
+    }
+  },
+  "signs": {
+    "room_1": 42,
+    "room_2": 7,
+    "room_3": 23
+  },
+  "wall_checks": 804,
+  "chosen": "room_1",
+  "duration_s": 193.348,
+  "min_world_margin_m": 0.0744963620297438,
+  "max_truth_gap_s": 0.10000000000002274,
+  "end_error_m": 0.0519402247994951,
+  "end_error_deg": 2.003866245429293,
+  "min_map_margin_m": 0.03672430282468368,
+  "elapsed_sim_s": 168.60000000000002,
+  "evidence": "logs/missions/SIM_20261216_235946_014016.json",
+  "path_length_m": 4.593554164064201
+}

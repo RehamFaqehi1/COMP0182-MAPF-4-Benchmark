@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ros_video_encoder</name>
+  <version>1.0.0</version>
+  <description>Publish a Pi camera's hardware-encoded video stream.</description>
+  <maintainer email="lab@example.invalid">MAS lab</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>pkg-config</build_depend>
+  <depend>rclcpp</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>ffmpeg_image_transport_msgs</depend>
+  <depend>libgstreamer-plugins-base1.0-dev</depend>
+  <exec_depend>ros2launch</exec_depend>
+  <!-- The Pi camera stack supplies the matching libcamerasrc plugin. -->
+  <exec_depend>gstreamer1.0-plugins-base</exec_depend>
+  <exec_depend>gstreamer1.0-plugins-bad</exec_depend>
+  <exec_depend>gstreamer1.0-plugins-good</exec_depend>
+  <test_depend>gstreamer1.0-plugins-ugly</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

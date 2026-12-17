@@ -1,0 +1,30 @@
+{
+  "mode": "REAL",
+  "strategy": "doors",
+  "robots": {
+    "A": "tb_111",
+    "B": "tb_116"
+  },
+  "recorded_utc": "2026-12-16T15:25:26+00:00",
+  "success": true,
+  "duration_s": 165.205296,
+  "tf": {
+    "samples": 3303,
+    "min_m": 0.5624353202132281,
+    "min_at_s": 66.07133,
+    "max_gap_s": 0.07111,
+    "last_s": 165.205296,
+    "distance_m": {
+      "A": 3.066476016982877,
+      "B": 3.0858275005131497
+    },
+    "clearance_kept": true,
+    "end_error_m": {
+      "A": 0.011640812328262893,
+      "B": 0.00785653528853711
+    }
+  },
+  "source": "REAL_duo16_r02/summary.json",
+  "source_sha256": "939b7be09a9ebcbfc22283e6640e4be5c29a7808f932faab13402ddecde42df5",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135"
+}

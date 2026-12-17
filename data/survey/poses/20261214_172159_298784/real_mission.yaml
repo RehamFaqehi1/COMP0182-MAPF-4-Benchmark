@@ -1,0 +1,43 @@
+target_fruit: apple
+marker_dictionary: DICT_4X4_50
+marker_id_to_fruit:
+  7: banana
+  23: apple
+  42: strawberry
+start_pose:
+- -1.6652
+- -0.4424
+- 1.0377
+rooms:
+  room_1:
+    view_pose:
+    - -1.0467
+    - 0.5971
+    - 1.2057
+    goal_pose:
+    - -1.0251
+    - 1.3423
+    - 0.8386
+  room_2:
+    view_pose:
+    - -0.5309
+    - 0.3861
+    - 1.0737
+    goal_pose:
+    - -0.2152
+    - 0.8126
+    - 1.1574
+  room_3:
+    view_pose:
+    - 0.0669
+    - 0.0573
+    - 1.1747
+    goal_pose:
+    - 0.6611
+    - 0.3582
+    - 0.9786
+survey:
+  robot: tb_112
+  domain: '78'
+  map_sha256: c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135
+  session: s2

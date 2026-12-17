@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'">
+<title>双车录像量距 · COMP0182</title>
+<style>
+*{box-sizing:border-box}body{background:#eef4f6;color:#15364a;margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:22px 3%}header,.row,aside,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:0 auto 0 0}small{font-size:13px;color:#466477}section{margin:16px 0;padding:17px;border-radius:13px;background:white;box-shadow:0 3px 13px #0f344509}
+button,.pick{font:inherit;border:1px solid #acc0ca;background:white;color:#173c50;cursor:pointer;border-radius:7px;padding:7px 13px}
+button:hover,.pick:hover{border-color:#0e806c}button:disabled{opacity:.45;cursor:default}
+.pick,#save{background:#00766b;color:white;border:0;padding:9px 16px}input[type=number]{width:86px;border:1px solid #acc0ca;color:#173c50;padding:6px;border-radius:5px;font:inherit}
+input[type=range]{width:100%;accent-color:#00766b}#stage{display:block;width:100%;background:#122f43;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+aside{align-items:start;gap:18px}.view{flex:3;min-width:0}article{flex:1;min-width:250px}#prompt{font-weight:650;background:#e2f4f1;color:#00685d;border-radius:7px;padding:10px;margin:0 0 12px}
+#prompt.warn{color:#924518;background:#fef0db}#num{font:700 32px/1.5 Consolas,monospace;color:#00685d}
+#t{margin-right:auto;font:600 16px Consolas,monospace}h2{font-size:17px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;font:14px/1.55 Consolas,monospace}
+td,th{text-align:right;padding:4px;border-bottom:1px solid #e4edf0}td button{padding:2px 7px}th{font-size:12px}tr.best{background:#e2f4f1}
+#list{max-height:220px;overflow:auto}#plot{display:block;width:100%;max-height:160px}
+.tip{color:#a54e20;font-weight:600}ol{padding-left:23px;margin:6px 0}
+footer{justify-content:space-between}#timeline{margin:12px 0}p{margin:5px 0}
+@media(max-width:840px){aside{display:block}article{min-width:0;margin-top:16px}main{padding:12px}section{padding:12px}.row{gap:8px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>双车录像量距</h1><small>COMP0182　/　只在本机读取视频</small><label class="pick">选择录像<input id="file" hidden type="file" accept="video/*"></label></header>
+<section>
+<div class="row"><b>标定矩形</b><label>上边长度（米） <input type="number" min="0.01" step="any" id="w" placeholder="实测"></label><label>右边长度（米） <input type="number" min="0.01" step="any" id="h" placeholder="实测"></label>
+<button id="undo">撤回上一点</button><button id="clear">重新标定</button></div>
+<p><small>固定机位，关闭变焦和画面防抖。用卷尺量出矩形，四角和两车取点应在同一高度。按左上、右上、右下、左下依次点击四个角。</small></p>
+</section>
+<section>
+<aside>
+<div class="view">
+<p id="prompt" role="status">选择浏览器能播放的原速录像，例如 H.264 编码的 MP4。</p>
+<video id="v" hidden muted playsinline preload="auto"></video>
+<canvas id="stage" width="1152" height="648" aria-label="录像画面，按提示点选四角或车心"></canvas>
+<input id="timeline" aria-label="在录像中定位" type="range" min="0" value="0" step=".001" max="1" disabled>
+<div class="row"><strong id="t">0.000 s</strong><button data-d="-1">−1 秒</button><button data-d="-.05">−0.05</button><button id="play">播放</button><button data-d=".05">+0.05</button><button data-d="1">+1 秒</button></div>
+</div>
+<article>
+<small>所选画面中最小的中心间距</small><div id="num">— m</div><div id="total">还没有取样</div>
+<canvas id="plot" width="580" height="240"></canvas>
+<div id="list"><table><thead><tr><th>录像秒数</th><th>间距 m</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>如何复核</h2>
+<ol><li>找两车最接近的时段。暂停后依次点 A、B 的中心。同一帧两次点完，记一个样本。</li><li>在前后几秒多取几帧，检查曲线。点表中的秒数可以回看。拖动进度条会放弃未点完的一对。</li><li>再量一遍，比较读数差。记下机位、比例和视频名。</li></ol>
+</article>
+</aside>
+</section>
+<footer><small>CSV 含四角标定、原始像素、换算位置、录像时间和中心间距。media 表示帧时间，player 表示播放器读数。刷新会清空记录。</small><button id="save" disabled>保存 CSV</button></footer>
+<section><p class="tip">这些是抽样估计，只供实验结束后复核。</p>取样可能错过真正的最小值。摄像机移动、广角畸变、遮挡、车顶高度或选点偏差都会带来误差。可在实测位置再放一条已知长度的线段检验。中心间距不等于车身边缘间距，不能据此发车或代替现场观察。</section>
+</main>
+<script id="metric">
+// Four pixel corners -> metric rectangle via a normalised projective map.
+function calibration(corners,w,h,iw,ih){
+ if(corners.length!==4 || ![w,h,iw,ih].every(n=>Number.isFinite(n)&&n>0))throw Error('请填入实测的两条边长。')
+ const p=corners.map(([x,y])=>[x/iw,y/ih])
+ const cross=([x,y],[u,v],[a,b])=>(u-x)*(b-y)-(v-y)*(a-x)
+ if(!p.every((a,i)=>cross(a,p[(i+1)%4],p[(i+2)%4])>.002))throw Error('矩形过小或角点顺序不对。请顺时针重新点第四角，必要时撤回前面的点。')
+ const matrix=[]
+ p.forEach(([x,y],i)=>{
+   const u=+(i===1||i===2),v=+(i>1)
+   matrix.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])
+ })
+ for(let i=0;i<8;i++){
+   let j=i
+   for(let k=i+1;k<8;k++)if(Math.abs(matrix[k][i])>Math.abs(matrix[j][i]))j=k
+   ;[matrix[i],matrix[j]]=[matrix[j],matrix[i]]
+   const f=matrix[i][i]
+   if(Math.abs(f)<1e-9)throw Error('标定不稳定，请另选矩形。')
+   matrix[i]=matrix[i].map(a=>a/f)
+   for(let k=0;k<8;k++)if(k!==i){
+     const m=matrix[k][i]
+     matrix[k]=matrix[k].map((a,b)=>a-m*matrix[i][b])
+   }
+ }
+ const [a,b,c,d,e,f,g,t]=matrix.map(r=>r[8])
+ return ([X,Y])=>{
+   const x=X/iw,y=Y/ih,q=g*x+t*y+1
+   if(!Number.isFinite(q)||Math.abs(q)<1e-8||p.some((r,i)=>cross(r,p[(i+1)%4],[x,y])< -1e-7))throw Error('取点在标定范围外，换用覆盖两车活动区的矩形。')
+   return [w*(a*x+b*y+c)/q,h*(d*x+e*y+f)/q]
+ }
+}
+function distance(map,a,b){
+ const A=map(a), B=map(b)
+ return {A,B,m:Math.hypot(A[0]-B[0],A[1]-B[1])}
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),s=$('stage'),ctx=s.getContext('2d'),slide=$('timeline')
+const keys=['左上','右上','右下','左下'],size=()=>[+$('w').value,+$('h').value]
+let url='',corners=[],samples=[],first=null,map=null,dirty=false,mediaT=null
+const time=()=>mediaT??v.currentTime, at=()=>samples.find(r=>Math.abs(r.t-time())<.0005)
+function prompt(msg){
+ const step=corners.length<4?'请点第 '+(corners.length+1)+' 角　·　'+keys[corners.length]:at()?'已取样。删掉本行可重测。':first?'点 B 车中心，与 A 在同一帧':'点 A 车中心，尽量取轮轴中点的投影'
+ $('prompt').textContent=msg||(!url?'先选择原速录像，填入标定矩形的实测尺寸。':!v.paused?'播放中，暂停后取点。':v.seeking?'正在定位画面…':step)
+ $('prompt').classList.toggle('warn',!!msg)
+}
+function draw(){
+ const W=s.width,H=s.height,r=Math.max(4,W/180)
+ ctx.fillStyle='#122f43';ctx.fillRect(0,0,W,H)
+ if(!url||v.readyState<2){
+    ctx.fillStyle='#c6dfdf';ctx.font='30px system-ui';ctx.textAlign='center';ctx.fillText('固定机位  /  四点标定  /  同帧取样',W/2,H/2)
+    return
+ }
+ ctx.drawImage(v,0,0,W,H)
+ const dot=([x,y],txt,c)=>{
+   ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()
+   ctx.strokeStyle='white';ctx.lineWidth=r*.33;ctx.stroke()
+   const xx=x+(x>W-8*r?-5:2)*r,yy=y+(y<5*r?5:-2)*r
+   ctx.fillStyle=c;ctx.fillRect(xx-r,yy-3*r,3.7*r,4*r)
+   ctx.fillStyle='white';ctx.font='bold '+r*2.6+'px system-ui';ctx.textAlign='left';ctx.fillText(txt,xx,yy)
+ }
+ function path(points,col,close=false){
+    ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y)
+    if(close)ctx.closePath()
+    ctx.lineWidth=r*.45;ctx.strokeStyle=col;ctx.stroke()
+ }
+ ctx.setLineDash([2*r,1.25*r]);path(corners,'#dcfff8',!!map);ctx.setLineDash([])
+ corners.forEach((c,i)=>dot(c,String(i+1),'#006b61'))
+ const rec=at()
+ if(rec){path([rec.a,rec.b],'white');dot(rec.a,'A','#16589f');dot(rec.b,'B','#ab4514')}
+ else if(first)dot(first,'A','#16589f')
+ $('t').textContent=time().toFixed(3)+' s';slide.value=v.currentTime
+}
+function graph(){
+ const c=$('plot').getContext('2d')
+ c.clearRect(0,0,580,240)
+ if(!samples.length)return
+ const minT=samples[0].t,maxT=samples[samples.length-1].t,mx=Math.max(.01,...samples.map(r=>r.m))*1.05
+ const px=t=>minT===maxT?300:66+(t-minT)*464/(maxT-minT),py=m=>186-m*160/mx
+ c.font='21px system-ui';c.fillStyle='#456177'
+ for(const m of [0,mx/2,mx]){
+   c.fillText(m.toFixed(2),2,py(m)+6);c.strokeStyle='#d5e1e8';c.lineWidth=2;c.beginPath();c.moveTo(64,py(m));c.lineTo(552,py(m));c.stroke()
+ }
+ c.fillText(minT.toFixed(2)+' s',63,220);if(maxT!==minT)c.fillText(maxT.toFixed(2)+' s',435,220)
+ c.beginPath();for(const r of samples)c.lineTo(px(r.t),py(r.m))
+ c.lineWidth=3;c.strokeStyle='#006b61';c.stroke()
+ for(const r of samples){c.beginPath();c.arc(px(r.t),py(r.m),6,0,Math.PI*2);c.fillStyle='#006b61';c.fill()}
+}
+function refresh(){
+ const min=samples.reduce((best,r)=>!best||r.m<best.m?r:best,null)
+ $('num').textContent=(min?min.m.toFixed(3):'—')+' m'
+ $('total').textContent=min?'在 '+min.t.toFixed(3)+' 秒　·　共 '+samples.length+' 帧':'还没有取样'
+ $('rows').replaceChildren()
+ for(const r of samples){
+   const row=$('rows').insertRow()
+   if(r===min)row.className='best'
+   function btn(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.insertCell().append(b)}
+   btn(r.t.toFixed(3),()=>seek(r.seek))
+   row.insertCell().textContent=r.m.toFixed(3)
+   btn('删除',()=>{samples=samples.filter(a=>a!==r);dirty=true;refresh()})
+ }
+ $('save').disabled=!min
+ $('w').disabled=$('h').disabled=!!map
+ graph();draw();prompt()
+}
+function reset(){
+ corners=[];map=null;first=null;samples=[];dirty=false;refresh()
+}
+function discard(){return !samples.length||confirm('将清空本组标定和全部样本。需要保留时请先导出。确认清空？')}
+$('clear').onclick=()=>{if(discard())reset()}
+$('undo').onclick=()=>{
+ if(first)first=null
+ else if(samples.length)return prompt('请在表中选择要删除的样本。要重做标定，请先导出再点重新标定。')
+ else{corners.pop();map=null}
+ refresh()
+}
+$('file').onchange=e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f||!discard())return
+ v.pause();if(url)URL.revokeObjectURL(url)
+ mediaT=null;url=URL.createObjectURL(f);v.src=url;slide.disabled=true;reset()
+}
+v.onerror=()=>prompt('无法播放该文件。请使用本机浏览器支持的原速 MP4。')
+v.onloadedmetadata=()=>{s.width=v.videoWidth;s.height=v.videoHeight;slide.max=v.duration;slide.disabled=false}
+v.onloadeddata=()=>{draw();prompt()}
+function frame(_,meta){
+ if(!v.seeking&&Math.abs(meta.mediaTime-v.currentTime)<.2){
+    mediaT=meta.mediaTime;draw();if(v.paused)prompt()
+ }
+ v.requestVideoFrameCallback(frame)
+}
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(frame)
+else v.ontimeupdate=draw
+function seek(t){
+ if(!v.readyState)return
+ first=null;v.pause();mediaT=null;v.currentTime=Math.max(0,Math.min(v.duration,t));prompt()
+}
+v.onseeked=()=>{draw();prompt()}
+slide.oninput=()=>seek(+slide.value)
+for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>seek(v.currentTime+Number(b.dataset.d))
+$('play').onclick=()=>{if(!url)return;first=null;if(v.paused)v.play().catch(()=>prompt('无法播放该录像。'));else v.pause()}
+v.onplay=v.onpause=()=>{$('play').textContent=v.paused?'播放':'暂停';draw();prompt()}
+function pixel(e){
+ const r=s.getBoundingClientRect()
+ return [(e.clientX-r.left)*s.width/r.width,(e.clientY-r.top)*s.height/r.height]
+}
+// Draw from the paused video, not the annotated canvas. Keep the target visible.
+s.onpointermove=e=>{
+ if(e.pointerType!=='mouse'||!url||v.readyState<2||!v.paused||v.seeking)return
+ const [x,y]=pixel(e),r=Math.min(s.width,s.height)/9
+ const a=x+(x+2.6*r<s.width?1.5:-1.5)*r,b=Math.max(r+4,Math.min(s.height-r-4,y))
+ draw()
+ ctx.save();ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.clip()
+ ctx.fillStyle='#15364a';ctx.fillRect(a-r,b-r,2*r,2*r)
+ ctx.drawImage(v,x-r/3,y-r/3,2*r/3,2*r/3,a-r,b-r,2*r,2*r)
+ ctx.strokeStyle='#fff';ctx.lineWidth=r/25;ctx.stroke()
+ ctx.beginPath();ctx.moveTo(a-r/3,b);ctx.lineTo(a+r/3,b);ctx.moveTo(a,b-r/3);ctx.lineTo(a,b+r/3)
+ ctx.lineWidth=r/32;ctx.stroke();ctx.strokeStyle='#072c3c';ctx.lineWidth=r/64;ctx.stroke();ctx.restore()
+}
+s.onpointerleave=()=>{if(v.paused)draw()}
+s.onclick=e=>{
+ if(!url||v.readyState<2||!v.paused||v.seeking)return prompt('请等录像加载完，暂停后再取点。')
+ const p=pixel(e)
+ try{
+   if(!map){
+      if(corners.length===3)map=calibration([...corners,p],...size(),s.width,s.height)
+      corners.push(p)
+   }else{
+      if(at())return prompt('该时刻已有记录，删除原记录后再取点。')
+      map(p)
+      if(first){
+        const m=distance(map,first,p)
+        if(m.m<1e-6)return prompt('两个车心重叠，无法量距。请检查第二点。')
+        samples.push({t:time(),source:mediaT==null?'player':'media',seek:v.currentTime,a:first,b:p,...m});samples.sort((a,b)=>a.t-b.t);first=null;dirty=true
+      }else first=p
+   }
+   refresh()
+ }catch(err){prompt(err.message)}
+}
+$('save').onclick=()=>{
+ if(!samples.length)return
+ const rows=['video_s,centre_m,a_x_m,a_y_m,b_x_m,b_y_m,a_u_px,a_v_px,b_u_px,b_v_px,rect_width_m,rect_height_m,frame_width,frame_height,c1_u,c1_v,c2_u,c2_v,c3_u,c3_v,c4_u,c4_v,requested_video_s,time_source']
+ for(const r of samples)rows.push([r.t,r.m,...r.A,...r.B,...r.a,...r.b,...size(),s.width,s.height,...corners.flat(),r.seek].map(z=>Number(z.toFixed(6))).join(',')+','+r.source)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}))
+ a.download='video_separation_'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);dirty=false
+}
+window.addEventListener('beforeunload',e=>{if(dirty&&samples.length){e.preventDefault();e.returnValue=''}})
+refresh()
+</script>
+</body></html>

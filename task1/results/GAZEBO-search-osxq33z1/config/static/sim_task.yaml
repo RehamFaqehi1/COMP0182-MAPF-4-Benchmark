@@ -1,0 +1,74 @@
+marker_dictionary: DICT_4X4_50
+marker_id_to_fruit:
+  7: banana
+  23: apple
+  42: strawberry
+markers:
+  black_square_m: 0.18
+  board_size_m: 0.24
+  placements:
+    B1:
+      facing_yaw_arena_rad: -1.5707963267948966
+      id: 42
+      position_arena_m:
+      - -0.62
+      - 1.28
+      - 0.16
+    B2:
+      facing_yaw_arena_rad: -1.5707963267948966
+      id: 7
+      position_arena_m:
+      - -0.05
+      - 1.28
+      - 0.16
+    B3:
+      facing_yaw_arena_rad: -1.5707963267948966
+      id: 23
+      position_arena_m:
+      - 0.59
+      - 1.28
+      - 0.16
+observation:
+  consistent_frames: 3
+  max_image_age_s: 1.0
+  window_seconds: 10.0
+profile: sim_practice
+schema_version: 1
+start:
+  name: A
+  pose_arena:
+  - -0.63
+  - -0.96
+  - 1.5707963267948966
+stations:
+  B1:
+    entry_pose_arena:
+    - 1.8
+    - 4.8
+    - 1.5707963267948966
+    observation_pose_arena:
+    - 1.8
+    - 3.45
+    - 1.5707963267948966
+  B2:
+    entry_pose_arena:
+    - 3.175328294621297
+    - 4.8
+    - 1.5707963267948966
+    observation_pose_arena:
+    - 3.175328294621297
+    - 3.45
+    - 1.5707963267948966
+  B3:
+    entry_pose_arena:
+    - 4.6
+    - 4.8
+    - 1.5707963267948966
+    observation_pose_arena:
+    - 4.6
+    - 3.45
+    - 1.5707963267948966
+visit_order:
+- B1
+- B2
+- B3

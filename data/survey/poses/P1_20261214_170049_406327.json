@@ -1,0 +1,18 @@
+{
+  "mode": "REAL",
+  "robot": "tb_112",
+  "domain": "78",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "station": "P1",
+  "utc": "20261214_170049_406327",
+  "success": true,
+  "reason": "",
+  "pose": [
+    -1.0251,
+    1.3423,
+    0.8386
+  ],
+  "tf_samples": 14,
+  "tf_span_s": 0.65,
+  "map_footprint_clear": true
+}

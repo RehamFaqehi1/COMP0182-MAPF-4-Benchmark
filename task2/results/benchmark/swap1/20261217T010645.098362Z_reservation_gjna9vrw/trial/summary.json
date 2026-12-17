@@ -1,0 +1,189 @@
+{
+  "mode": "SIM",
+  "strategy": "reservation",
+  "robots": {
+    "A": "tb_exam",
+    "B": "tb_peer"
+  },
+  "minimum_m": 0.3111269837220809,
+  "recorded_utc": "2026-12-17T01:08:45+00:00",
+  "details": {
+    "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+    "relay": {
+      "reachable": 16,
+      "concurrent": 5,
+      "minimum_m": 0.4161269837220809,
+      "swept_m": 0.4453731131958087,
+      "phases": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "needs": {
+        "A": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "B": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "delay_b_step": null,
+    "delay_s": 0.0,
+    "fault": null,
+    "observe_sim": true,
+    "domain": "46",
+    "field_checks": true,
+    "compact": true,
+    "search": {
+      "doors": {
+        "A": {
+          "turn_at": [
+            -0.2516666666666669,
+            -0.6216666666666668
+          ],
+          "spare_m": 0.07509630998633013,
+          "options": 845,
+          "heading_correction_deg": -0.25560480280105247
+        },
+        "B": {
+          "turn_at": [
+            -1.0683333333333334,
+            0.6949999999999998
+          ],
+          "spare_m": 0.061360423491654686,
+          "options": 422,
+          "heading_correction_deg": 0.4076459357819851
+        }
+      },
+      "moves": 10,
+      "mapf": {
+        "algorithm": "reservation",
+        "priority_order": [
+          "B",
+          "A"
+        ],
+        "concurrent_steps": 5,
+        "wait_steps": {
+          "A": 0,
+          "B": 0
+        },
+        "initial_wait_steps": 0
+      },
+      "centre": {
+        "candidates": 80,
+        "expanded": 356
+      },
+      "planner_elapsed_s": 5.1678745899989735,
+      "both_maps": {
+        "ages_s": {
+          "A_map": 1.1,
+          "A_pose": -0.031,
+          "B_map": 0.0,
+          "B_pose": -0.036
+        },
+        "blocked_only_a": 21,
+        "blocked_only_b": 11
+      },
+      "plan_s": 6.279768393000268
+    },
+    "scene": "team wall approximation, example starts only",
+    "doors": true,
+    "feedback_timing": {
+      "profile": "swap_v3",
+      "wall_cap_s": 1.2,
+      "max_wall_gap_s": {
+        "A_odom": 0.18534,
+        "B_odom": 0.16479,
+        "A_scan": 0.32521,
+        "B_scan": 0.4128
+      },
+      "extended_checks": {}
+    },
+    "controller_mps": {
+      "tb_exam": 0.07,
+      "tb_peer": 0.07
+    },
+    "pivot_goal_m": 0.01,
+    "pivot_yaw_rad": 3.141592653589793,
+    "bay_stop": {
+      "tb_exam": {
+        "xy_m": 0.02,
+        "yaw_rad": 0.1
+      },
+      "tb_peer": {
+        "xy_m": 0.02,
+        "yaw_rad": 0.1
+      }
+    },
+    "max_track_error_m": {
+      "A": 0.015174225246569426,
+      "B": 0.01429493532109734
+    },
+    "min_wall_m": {
+      "A": 0.03709155541914343,
+      "B": 0.0470111231963235
+    }
+  },
+  "success": true,
+  "reason": "",
+  "duration_s": 94.9,
+  "sim_origin_ns": 79000000000,
+  "tf": {
+    "samples": 950,
+    "min_m": 0.45004578184858507,
+    "min_at_s": 47.2,
+    "max_gap_s": 0.1,
+    "last_s": 94.9,
+    "distance_m": {
+      "A": 2.5909333696353625,
+      "B": 2.51618958895198
+    },
+    "clearance_kept": true,
+    "end_error_m": {
+      "A": 0.017059696809385603,
+      "B": 0.01851909718548173
+    }
+  },
+  "gazebo": {
+    "samples": 950,
+    "min_m": 0.43821249796702755,
+    "min_at_s": 46.8,
+    "max_gap_s": 0.1,
+    "last_s": 94.9,
+    "distance_m": {
+      "A": 2.5382869276906783,
+      "B": 2.455217613309648
+    },
+    "clearance_kept": true,
+    "end_error_m": {
+      "A": 0.0197246936395389,
+      "B": 0.029161238601310143
+    }
+  }
+}

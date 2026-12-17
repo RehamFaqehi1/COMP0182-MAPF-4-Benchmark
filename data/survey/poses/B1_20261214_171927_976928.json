@@ -1,0 +1,25 @@
+{
+  "mode": "REAL",
+  "robot": "tb_112",
+  "domain": "78",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "station": "B1",
+  "utc": "20261214_171927_976928",
+  "success": true,
+  "reason": "",
+  "pose": [
+    -1.0467,
+    0.5971,
+    1.2057
+  ],
+  "tf_samples": 14,
+  "tf_span_s": 0.65,
+  "marker_id": 7,
+  "label": "banana",
+  "image_stamps_ns": [
+    1797268770774297359,
+    1797268770808081825,
+    1797268770841219672
+  ],
+  "map_footprint_clear": true
+}

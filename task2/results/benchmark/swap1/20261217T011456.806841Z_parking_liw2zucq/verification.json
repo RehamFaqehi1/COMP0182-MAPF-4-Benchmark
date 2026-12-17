@@ -1,0 +1,148 @@
+{
+  "nav_start": "service_ready_v1",
+  "rviz_fps": 6,
+  "sim_profile": "swap_v3",
+  "scene": "team wall approximation, example starts only",
+  "rmw": "rmw_fastrtps_cpp",
+  "success": true,
+  "locate": {
+    "tb_peer": {
+      "error_m": 0.018250683114523734,
+      "error_deg": 0.08277204101087525
+    },
+    "tb_exam": {
+      "error_m": 0.007196140843462454,
+      "error_deg": 0.11495663231681143
+    }
+  },
+  "strategy": "parking",
+  "starts": {
+    "tb_exam": [
+      -0.44227854087442664,
+      -0.9518300508913277
+    ],
+    "tb_peer": [
+      -0.8250304480670303,
+      1.0820580919376788
+    ]
+  },
+  "bays": null,
+  "diagonal": true,
+  "planner": "parking",
+  "placement_hint": false,
+  "both_maps": true,
+  "detour": false,
+  "inset_cm": 0,
+  "b_yaw_deg": 0,
+  "delay_s": 0.0,
+  "sensor_rates": {
+    "tb_exam": [
+      {
+        "sensor": "hls_lfcd_lds",
+        "type": "ray",
+        "original_hz": 5.0,
+        "configured_hz": 10
+      },
+      {
+        "sensor": "lab7_rgb",
+        "type": "camera",
+        "original_hz": 15.0,
+        "configured_hz": 10
+      }
+    ],
+    "tb_peer": [
+      {
+        "sensor": "hls_lfcd_lds",
+        "type": "ray",
+        "original_hz": 5.0,
+        "configured_hz": 10
+      },
+      {
+        "sensor": "lab7_rgb",
+        "type": "camera",
+        "original_hz": 24.0,
+        "configured_hz": 10
+      }
+    ]
+  },
+  "pair_s": 8.028,
+  "local_grid_m": 0.0075,
+  "bay_stop_xy_m": 0.02,
+  "search": {
+    "doors": {
+      "A": {
+        "turn_at": [
+          -0.2516666666666669,
+          -0.6216666666666668
+        ],
+        "spare_m": 0.07528394054149316,
+        "options": 846,
+        "heading_correction_deg": -0.18787633285692923
+      },
+      "B": {
+        "turn_at": [
+          -1.0516666666666667,
+          0.7116666666666664
+        ],
+        "spare_m": 0.056033395851913415,
+        "options": 427,
+        "heading_correction_deg": 0.4799219232306897
+      }
+    },
+    "moves": 8,
+    "mapf": {
+      "algorithm": "parking",
+      "priority_order": [
+        "A",
+        "B"
+      ],
+      "concurrent_steps": 0,
+      "wait_steps": {
+        "A": 3,
+        "B": 5
+      },
+      "holding_point_m": [
+        -1.4516666666666667,
+        -0.03833333333333355
+      ]
+    },
+    "centre": {
+      "candidates": 82,
+      "expanded": 1263
+    },
+    "planner_elapsed_s": 5.97617580899896,
+    "both_maps": {
+      "ages_s": {
+        "A_map": 1.0,
+        "A_pose": -0.025,
+        "B_map": 0.0,
+        "B_pose": -0.05
+      },
+      "blocked_only_a": 22,
+      "blocked_only_b": 9
+    },
+    "plan_s": 7.221349357998406
+  },
+  "feedback_timing": {
+    "profile": "swap_v3",
+    "wall_cap_s": 1.2,
+    "max_wall_gap_s": {
+      "A_odom": 0.28388,
+      "B_odom": 0.30127,
+      "A_scan": 0.41639,
+      "B_scan": 0.41601
+    },
+    "extended_checks": {}
+  },
+  "duration_s": 201.2,
+  "reason": "",
+  "swap_error_m": {
+    "A": 0.0235954910461239,
+    "B": 0.028978378706009555
+  },
+  "padded_world_m": {
+    "A": 0.05876115443764557,
+    "B": 0.053715712623344125
+  },
+  "max_observer_gap_s": 0.20000000000000018
+}

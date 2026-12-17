@@ -1,0 +1,39 @@
+t_s,agent,event,detail
+0.0,A,exit_heading,-0.18 deg
+0.0,B,exit_heading,+0.07 deg
+0.0,A,move,1 after B 0
+0.0,B,move,1 after A 0
+12.2,A,verify,1
+12.4,A,arrived,1
+12.4,A,move,2 after B 0
+15.8,B,verify,1
+16.1,B,arrived,1
+16.1,B,move,2 after A 1
+32.2,B,verify,2
+32.5,B,arrived,2
+32.5,B,wait,3 needs A 2
+33.6,A,verify,2
+33.9,A,arrived,2
+33.9,A,wait,3 needs B 3
+33.9,B,move,3 after A 2
+63.6,B,verify,3
+63.8,B,arrived,3
+63.8,A,hold_done,3
+63.8,B,wait,4 needs A 4
+63.8,A,move,4 after B 3
+89.6,A,verify,4
+89.8,A,arrived,4
+89.8,B,hold_done,4
+89.8,A,move,5 after B 4
+89.9,B,wait,5 needs A 5
+104.9,A,verify,5
+105.2,A,arrived,5
+105.2,B,hold_done,5
+105.2,A,move,6 after B 5
+105.2,B,move,6 after A 5
+119.8,B,verify,6
+120.0,B,arrived,6
+120.0,B,parked,6
+123.9,A,verify,6
+124.2,A,arrived,6
+124.2,A,parked,6

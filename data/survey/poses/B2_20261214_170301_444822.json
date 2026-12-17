@@ -1,0 +1,25 @@
+{
+  "mode": "REAL",
+  "robot": "tb_112",
+  "domain": "78",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "station": "B2",
+  "utc": "20261214_170301_444822",
+  "success": true,
+  "reason": "",
+  "pose": [
+    -0.5309,
+    0.3861,
+    1.0737
+  ],
+  "tf_samples": 14,
+  "tf_span_s": 0.65,
+  "marker_id": 23,
+  "label": "apple",
+  "image_stamps_ns": [
+    1797267783974794738,
+    1797267784009228012,
+    1797267784041196031
+  ],
+  "map_footprint_clear": true
+}

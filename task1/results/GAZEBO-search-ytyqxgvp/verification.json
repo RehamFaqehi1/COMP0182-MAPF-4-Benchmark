@@ -1,0 +1,62 @@
+{
+  "success": true,
+  "rmw": "rmw_fastrtps_cpp",
+  "engine": "Gazebo Classic",
+  "world": "team-wall approximation",
+  "side": "left",
+  "shift_cm": 0,
+  "jitter": null,
+  "place_cm": null,
+  "policy": "ordered",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "expected_ids": [
+    42,
+    7,
+    23
+  ],
+  "expected_room": "room_3",
+  "target": "apple",
+  "turns": true,
+  "bay": "a2",
+  "locate_error_m": 0.018284454062201312,
+  "locate_error_deg": 0.11622394355380361,
+  "locate_s": 6.775,
+  "start_check": {
+    "pose": [
+      -1.6492,
+      -0.4436,
+      1.0418
+    ],
+    "tf_samples": 19,
+    "tf_span_s": 0.612,
+    "camera_stamps_ns": [
+      19941000000,
+      20143000000,
+      20306000000
+    ],
+    "localisation": {
+      "samples": 5,
+      "worst_streak": 0,
+      "longest_drift": 0,
+      "stamp_ns": 20522000000,
+      "wall_fraction": 0.9917,
+      "score": 0.9098
+    }
+  },
+  "signs": {
+    "room_1": 42,
+    "room_2": 7,
+    "room_3": 23
+  },
+  "wall_checks": 622,
+  "chosen": "room_3",
+  "duration_s": 155.501,
+  "min_world_margin_m": 0.07775427583069335,
+  "max_truth_gap_s": 0.20000000000000284,
+  "end_error_m": 0.02280833441545234,
+  "end_error_deg": 3.766897591362754,
+  "min_map_margin_m": 0.053992355101630515,
+  "elapsed_sim_s": 133.60000000000002,
+  "evidence": "logs/missions/SIM_20261216_234825_132223.json",
+  "path_length_m": 3.299591666786042
+}

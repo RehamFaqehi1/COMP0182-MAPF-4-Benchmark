@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none'">
+<title>两辆车，一条过道 · COMP0182</title>
+<style>
+:root{--bg:#f3f5f5;--ink:#143045;--muted:#556c7b;--rule:#dce4e6;--blue:#24506a;--teal:#007966;--mint:#ddf1ea;--rust:#bd5626;--warm:#fff3e6;--bad:#b33f34;--sheet:#fff;--mono:Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;margin:0}
+main{margin:auto;width:min(1280px,96vw);padding:24px 12px 42px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.4vw,36px);letter-spacing:.01em;line-height:1.25}h2{font-size:17px}
+.kicker{font:bold 12px var(--mono);letter-spacing:.08em;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mosaic{width:23px;height:13px;display:inline-block;position:relative}
+.mosaic:before,.mosaic:after{content:'';position:absolute;inset:0 0 8px 0;clip-path:polygon(0 22%,70% 22%,70% 0,100% 50%,70% 100%,70% 78%,0 78%);background:var(--teal)}
+.mosaic:after{inset:8px 0 0;transform:rotate(180deg);background:var(--rust)}
+header,.flex,.choose,.boxhead,.numbers,.pillbox,.switches,.transport,.clock,.footnote,.summary{display:flex;align-items:center;gap:12px}
+header,.choose,.boxhead,.numbers,.clock,.footnote,.summary{justify-content:space-between}
+.strap{font-size:13px;color:var(--muted);margin-top:5px}
+.mode{color:white;background:var(--ink);font:bold 12px var(--mono);border-radius:7px;padding:9px 13px;white-space:nowrap}
+.pillbox{flex-wrap:wrap;gap:6px}.choose{margin:19px 0 11px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;outline-offset:3px;cursor:pointer;background:white;border:1px solid #cedadd;padding:7px 12px;border-radius:8px;transition:background .15s,color .15s}
+button:hover,select:hover{background:#e8f3f1;border-color:#9bbdb6}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #009a87;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+button.on,button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.primary{background:var(--teal);border-color:var(--teal);min-width:90px;font-weight:bold}
+button.primary:hover{background:#006555}label{cursor:pointer}input{accent-color:var(--teal);cursor:pointer}input[type=checkbox]{vertical-align:-2px}
+.switches{font-size:13px;color:var(--muted);gap:14px}
+.sheet,article,details{border:1px solid var(--rule);border-radius:15px;background:var(--sheet);overflow:hidden;box-shadow:0 2px 5px #1d3a4d04}
+.pair{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.boxhead{padding:13px 18px 6px}.num{font:700 12px var(--mono);letter-spacing:.11em;color:var(--muted);white-space:nowrap}
+.boxhead select{min-width:0;max-width:86%;font-weight:bold;font-size:15px;border:0;background:#eef3f5;padding:6px 8px}
+.badge{background:var(--mint);color:#006856;font-size:12px;font-weight:bold;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.badge.warn{background:#fbe8e3;color:#983728}.badge.amber{background:var(--warm);color:#9c511c}
+.numbers{gap:5px;margin:2px 18px 6px}.numbers div{flex:1}.numbers div+div{border-left:1px solid var(--rule);padding-left:14px}
+.numbers label{color:var(--muted);display:block;font-size:12px;cursor:text;white-space:nowrap}.numbers b{display:inline-block;font:600 clamp(19px,1.9vw,27px)/1.2 var(--mono);letter-spacing:-.04em}
+.numbers small{font-weight:500;font-size:13px;color:var(--muted)}
+canvas{display:block;width:100%;height:auto}.map{aspect-ratio:620/301}.chart{aspect-ratio:620/98}
+.event{display:flex;align-items:center;justify-content:space-between;padding:6px 15px;min-height:34px;gap:10px;font-size:13px;color:#364d5e;background:#f7f9fa;border-block:1px solid #e4eaec}
+.event span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event span:nth-child(1){color:var(--teal);font-weight:700}.event span:nth-child(3){color:var(--rust);font-weight:700}
+.minBtns{display:flex;flex-wrap:wrap;gap:6px;padding:2px 14px 10px}.minBtns button{font-size:12px;padding:4px 8px}
+#controls{margin-top:12px;padding:13px 18px}
+.clock{font:14px var(--mono);gap:14px}.clock #current{font-size:23px;font-weight:700;min-width:80px}.clock input{flex:1;min-width:0;height:7px}
+.transport{margin-top:12px;justify-content:space-between;flex-wrap:wrap}.transport .flex{gap:7px;flex-wrap:wrap}.transport select{padding:7px}
+.hint{color:var(--muted);font-size:12px}.story{margin:13px 0;background:#e6efef;border-left:4px solid #157a74;padding:11px 16px;border-radius:0 8px 8px 0;color:#21485c}
+.footnote{margin:14px 0;color:var(--muted);font-size:12px;justify-content:flex-start;flex-wrap:wrap;gap:16px}
+.legend{display:inline-block;width:21px;height:3px;margin:0 6px 3px 0;background:var(--teal)}.legend.b{background:#d16829}.legend.dashed,.legend.dash{background:none;border-top:2px dashed #697f8e}.legend.purple{background:none;border-top:2px dotted #9254a1}.legend.dash{border-color:#bb5049}
+details{margin-top:10px}summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:15px}summary span{float:right;color:var(--muted);font-size:12px;font-weight:500}
+.scrolling{overflow:auto;max-height:405px}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:8px 14px;border-bottom:1px solid var(--rule)}th{background:#edf2f4;color:#385465;position:sticky;top:0}td:first-child,th:first-child{text-align:left}
+tbody tr:nth-child(even){background:#f9fbfb}td button{font-size:12px;padding:3px 6px;margin-left:4px}
+details p{color:var(--muted);padding:6px 18px 12px;font-size:13px}
+#recordList td:first-child{font-family:var(--mono);font-size:12px}footer{margin-top:17px;line-height:1.8;font-size:12px;color:var(--muted)}
+@media(max-width:900px){main{width:100%;padding:16px 12px}.pair{gap:8px}.boxhead{padding:10px 11px 6px}.numbers{margin-inline:12px}.numbers div+div{padding-left:10px}.num,.hint{display:none}.boxhead select{font-size:13px}.event{padding-inline:10px;font-size:12px}.minBtns{padding-inline:10px}.mode{font-size:11px}.strap{max-width:60vw}}
+@media(max-width:700px){.pair{grid-template-columns:1fr}.boxhead select{font-size:15px}.mode{padding:7px 8px}.clock{gap:8px}.clock #current{font-size:18px;min-width:auto}#controls{position:sticky;bottom:6px;box-shadow:0 5px 20px #17364b20;z-index:3;padding:10px 13px}.transport{margin-top:8px}.transport button,.transport select{padding:5px 8px}.transport .flex{gap:5px}.strap{max-width:75vw;font-size:12px}header{align-items:flex-start}button{font-size:13px}.choose{margin-top:15px}.event{font-size:13px}.numbers b{font-size:24px}summary span{display:none}footer{padding-bottom:20px}}
+@media(max-width:440px){.transport .flex{width:100%;justify-content:space-between;gap:3px}.transport button,.transport select{font-size:12px;padding:6px}.transport .primary{min-width:63px}.transport{margin-top:5px}.transport select{max-width:58px}.boxhead select{font-size:13px}}
+@media(min-width:901px) and (max-height:880px){main{width:min(1080px,96vw);padding-top:12px}.choose{margin:11px 0}.boxhead{padding-top:8px}.strap{display:none}.minBtns{padding-bottom:6px}#controls{padding:9px 18px}.transport{margin-top:5px}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker"><i class="mosaic"></i>COMP0182 &nbsp; / &nbsp; TASK 02</div>
+<h1>两辆车，一条过道</h1><p class="strap">把两次交换放在同一条时间轴上，看谁先让路、哪一刻靠得最近。</p></div><div class="mode" id="mode"></div></header>
+<div class="choose"><div class="pillbox" id="presets"></div><div class="switches">
+<label><input type="checkbox" id="plan" checked> 计划路线</label><label id="tfLabel"><input type="checkbox" id="tf"> 叠加 TF</label><label><input type="checkbox" id="gates" checked> 会车点</label></div></div>
+<div class="pair" id="boards"></div>
+<section id="controls" class="sheet" aria-label="同步回放">
+<div class="clock"><span id="current"></span><input type="range" min="0" step=".01" value="0" id="seek" aria-label="回放进度"><span id="total"></span></div>
+<div class="transport"><div class="flex"><button class="primary" id="play">▶ 播放</button><button id="start">回到起点</button><button id="back" aria-label="上一秒">−1 s</button><button id="next" aria-label="下一秒">+1 s</button>
+<select id="rate" aria-label="播放倍速"><option value=".25">¼ 倍</option><option value="1">1 倍</option><option selected value="2">2 倍</option><option value="4">4 倍</option><option value="8">8 倍</option></select></div>
+<div class="hint">空格播放或暂停　← → 步进　点图下按钮直达关键帧</div></div></section>
+<div class="footnote"><span><i class="legend"></i>A 车</span><span><i class="legend b"></i>B 车</span><span><i class="legend dashed"></i>计划</span><span id="tfKey"><i class="legend purple"></i>TF 定位估计</span><span>◇ 备用停车点</span><span><i class="legend dash"></i>两车包络半径之和</span><span>图中距离均为车心距</span></div>
+<div class="story" id="story"></div>
+<details open><summary>分组结果 <span>成功耗时取中位数 · 最近距离保留失败轮次</span></summary><div class="scrolling"><table id="groupList"></table></div>
+<p>“出发”指执行计时已经开始。成功率的分母包括启动失败。耗时只统计完成的轮次，最小车距取所有有记录轮次的最小值。故障组单列响应结果，主动取消也可能符合预期。</p></details>
+<details><summary>逐次记录 <span>选择任意两次重新对照</span></summary><div class="scrolling"><table id="recordList"></table></div><p>可回放的记录都有原始时间戳。提前结束的记录停在最后一帧。超过 0.5 秒的数据缺口不补画轨迹。</p></details>
+<details><summary>如何读这张图</summary><p id="method"></p>
+<p>逐格 CBS 按共同时间步逐次下发，双停方案在两车都确认停稳后放行。按进度方案允许一台车已停好、另一台车已驶离冲突区时提前放行。连续换段还会在行驶中切换下一段路径，仅用于仿真。</p>
+<p>所有曲线都来自采样，采样之间的最小距离可能更小。车心距阈值由车体和预留量决定，不包括网络延迟和真实制动距离。断联后的“未确认”必须由现场人员处理。</p></details>
+<footer id="footer"></footer>
+</main>
+<script>
+"use strict";
+const data=/*__TRIALS__*/null;
+const $=id=>document.getElementById(id);
+const colors=['#008572','#d16829'],ink='#17364b',gray='#5c7383',purple='#914ba0';
+const methodName={cbs:'逐格 CBS',barrier:'双车停稳',adaptive:'按进度放行',rolling:'连续换段',cbs_fine:'CBS 局部修正'};
+Object.assign(methodName,{joint:'联合规划',relay:'按冲突放行',relay_sync:'每段互等',relay_map:'会车点 · 按冲突放行',relay_map_sync:'会车点 · 每段互等'});
+Object.assign(methodName,{doors:'直行出门 · 按冲突放行',doors_sync:'直行出门 · 每段互等'});
+Object.assign(methodName,{reservation:'Reservation-based',parking:'Parking-and-Wait',doors_cbs:'CBS + A*'});
+const faultName={laser:'雷达失配',slip:'轮速偏差',wifi:'短时失联',blackout:'持续失联',blink:'瞬时失配',short_stop:'提前停车'};
+const action={entry:'进场',wait:'让行',parked:'已停稳',move:'移动',delay:'等待出发',exit:'出场',start:'就绪'};
+Object.assign(action,{verify:'复核停车',arrived:'已到位',hold_done:'等候结束'});
+const {scene,runs,groups,mode}=data;
+const hasTruth=runs.some(r=>r.tf.length),sim=mode==='SIM',selectable=runs.filter(q=>q.track.length&&q.row.duration_s!=null);
+const fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d);
+const gateCompare=runs.some(q=>q.row.confirm_release)&&runs.some(q=>!q.row.confirm_release);
+function label(r){return (methodName[r.strategy]||r.strategy)+(r.both_maps?' · 双图':'')+(r.confirm_release?' · 二次确认':gateCompare?' · 直接':'')}
+function testName(r){
+ if(r.fault)return (faultName[r.fault]||r.fault)+(r.fault_at_s!=null&&r.fault_at_s!==3?' @ '+fmt(r.fault_at_s)+' s':'');
+ let speed=r.cap==null?'限速未知':fmt(r.cap,2)+' m/s';
+ if(r.scan_motion)speed+=' · 雷达 '+r.scan_motion+' rad';
+ if(r.wheel_mu!=null)speed+=' · B 轮 μ '+r.wheel_mu;
+ return (r.delay_s?(r.step?'第 '+r.step+' 步 +':'B 晚 ')+r.delay_s+' s · ':'')+speed;
+}
+function runName(q){const r=q.row;return label(r)+'  /  '+testName(r)+'  #'+r.trial_no+(r.success?'':' · '+status(r))}
+function status(r){
+ if(r.status==='missing')return '缺少记录';
+ if(r.status==='startup')return '启动失败';
+ if(r.status==='preflight')return '未能起步';
+ if(r.success)return '已完成';
+ if(r.stop==='stop_unconfirmed')return '未确认停车';
+ return r.stop==='stop_observed'?'已取消，观测到静止':'已中止';
+}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function button(parent,txt,fn,cls){const b=el('button',txt,cls);b.onclick=fn;parent.append(b);return b}
+function fastestMiddle(pool){
+ const full=pool.filter(q=>q.row.success).sort((a,b)=>a.row.duration_s-b.row.duration_s||a.row.run.localeCompare(b.row.run));
+ return full[Math.floor((full.length-1)/2)]||pool[0];
+}
+function pick(m,cap=.25,delay=0,fault='',both=false){
+ return fastestMiddle(selectable.filter(q=>q.row.strategy===m&&q.row.cap===cap&&q.row.delay_s===delay&&q.row.fault===fault&&!!q.row.both_maps===both))
+}
+function presetPairs(){
+ let set=[];
+ function add(title,a,b,note,start){if(a&&b)set.push({title,a,b,note,start})}
+ if(gateCompare){
+   for(const [fault,title] of [['wifi','临放行时短暂断流'],['blackout','临放行时持续断流'],['','正常通信']]){
+     const a=fastestMiddle(selectable.filter(q=>q.row.strategy==='adaptive'&&!q.row.confirm_release&&q.row.fault===fault));
+     if(!a)continue;
+     const other=selectable.filter(q=>q.row.strategy==='adaptive'&&q.row.confirm_release&&q.row.fault===fault
+       &&q.row.fault_at_s===a.row.fault_at_s&&q.row.delay_s===a.row.delay_s&&q.row.cap===a.row.cap);
+     const b=other.find(q=>q.row.trial_no===a.row.trial_no)||other[0];
+     if(!b)continue;
+     const at=a.row.inject_s??b.row.proposed_s??a.row.release_s??0;
+     const moment=a.row.exit_during_loss?a.row.release_s:Math.max(at,b.row.proposed_s??0);
+     add(title,a,b,fault?
+       '左边一过线就能放行。右边过线后还要等两车各回传一次新定位、里程计和雷达。断流仅屏蔽监督程序收到的 B 车里程计。点“放行”查看出场指令，车体是否移动看轨迹。':
+       '两边都等 B 晚出发。右侧亮出“等新反馈”后，要等两台车的数据全部更新才能放行。下方汇总表列出额外等待时间和任务总用时。',moment);
+   }
+ }
+ for(const method of ['relay','relay_map','doors']){
+  const seen=new Set();
+  for(const q of selectable){
+   const r=q.row,key=r.cap+'/'+r.delay_s+'/'+!!r.both_maps;
+   if(r.strategy!==method || r.fault || seen.has(key))continue;
+   seen.add(key);
+   const a=pick(method+'_sync',r.cap,r.delay_s,'',!!r.both_maps), b=pick(method,r.cap,r.delay_s,'',!!r.both_maps);
+   const equal=a&&b&&JSON.stringify(a.plan)===JSON.stringify(b.plan);
+   add((method==='doors'?(r.both_maps?'直行出门 · 双图':'直行出门'):method==='relay_map'?'会车点':'分段放行')+(r.delay_s?' · B 晚 '+r.delay_s+' 秒':''),
+       a,b,(equal?'两边路线相同。':'两边各自计算路线，路线差异也会影响时间。')+
+       '左边每段结束都等队友。右边只在两段可能互相挡路或计划要求等待时才停下来，等对方完成指定段并回传新的定位、轮速和雷达。');
+  }
+ }
+ add('常速对照',pick('cbs'),pick('rolling'),'留意最近点和到达时间。两种方案同时改变了路径形状和下发方式，不能把全部节时都算给放行规则。');
+ add('放行规则',pick('barrier'),pick('adaptive'),'两边使用相同的会车路线。双停等两台都停好，按进度放行可以在对方通过冲突区后先让等待的车出发。');
+ add('B 晚 24 秒',pick('barrier',.25,24),pick('adaptive',.25,24),'B 车晚 24 秒出发。点“放行”可查看 A 车等了多久，以及 B 车当时走到了哪里。');
+ add('低速对照',pick('cbs',.12),pick('adaptive',.12),'两边控制器都限速 0.12 m/s。这是低速仿真，实际地面上的打滑和网络抖动仍需实测。');
+ add('第 6 步延迟',pick('cbs'),pick('cbs',.25,3),'右边在第 6 步开始前给 B 加了 3 秒延迟。CBS 的同步策略会让另一台车一起等。');
+ add('短时与持续失联',pick('adaptive',.25,0,'wifi'),pick('adaptive',.25,0,'blackout'),'只在监督程序里屏蔽 B 的里程计。两边都请求取消，右边无法再次观测轮速，必须把停车状态记作未确认。');
+ add('定位与轮速异常',pick('adaptive',.25,0,'laser'),pick('adaptive',.25,0,'slip'),'左边给监督程序连续输入错误的雷达匹配分数，右边注入轮速距离偏差。两者都没有改变真实轮胎或无线网络。');
+ add('短暂误差',pick('adaptive'),pick('adaptive',.25,0,'blink'),'一次短暂的雷达失配只会冻结新的放行许可。匹配恢复后重新确认，连续三次失配则取消。');
+ add('提前停车',pick('cbs',.25,0,'short_stop'),pick('cbs_fine',.25,0,'short_stop'),'把 A 第一步的指令终点提前 5.2 厘米，验收位置保持不变。右边启用一次小范围修正，B 必须先停车等候。它不适用于定位失效或通信中断。');
+ if(!set.length&&selectable.length)add(selectable.length>1?'并排回看':'单次回看',selectable[0],selectable[1]||selectable[0],selectable.length>1?'用两侧的菜单选择同条件记录。':'只有一条可回放轨迹，两侧展示的是同一次记录。');
+ return set;
+}
+function idx(track,t){
+ let lo=0,hi=track.length;while(lo<hi){let k=(lo+hi)>>1;if(track[k][0]<=t+1e-6)lo=k+1;else hi=k}return lo-1;
+}
+function sample(q,t){
+ let k=idx(q.track,t);return k<0||(t<q.row.duration_s&&t-q.track[k][0]>.5)?null:q.track[k]
+}
+function state(q,t){
+ const r=q.row;let a='就绪',b='就绪',note='按计划行驶',step='';
+ for(const [s,k,what,detail] of q.events){
+  if(s>t+1e-6)break;
+  if(k==='pair'){
+   if(what==='propose')note='等新反馈';
+   if(what==='withdraw')note='暂缓放行';
+   if(what==='release')note=r.confirm_release?'已二次确认':'已放行';
+   if(what==='handover')note='行进中换段';
+   if(what==='inject')note='注入'+faultName[r.fault];
+   if(what==='restored'&&r.fault==='wifi')note='里程计恢复';
+   if(what==='adjust')note='小范围修正';
+   if(what==='adjusted')note='修正完成';
+   if(what==='restored'&&r.fault==='blink')note='匹配恢复';
+   if(what==='abort'){a=b='取消中';note='等待停车证据'}
+   if(what==='stop_observed'){a=b='观测到静止';note='已取消'}
+   if(what==='stop_unconfirmed'){a=b='待核查';note='停车未确认'}
+  }else{
+   const name=action[what]||what;
+   if(k==='A')a=name;if(k==='B')b=name;
+   if(r.strategy.startsWith('cbs')&&/^\d+$/.test(detail)&&!(r.strategy==='cbs_fine'&&what==='wait'&&note==='小范围修正')){step=detail;note='第 '+step+' 步'}
+   if(what==='delay')note=r.step?'同步等待':'延迟出发';
+   if(what==='wait'&&!r.strategy.startsWith('cbs')&&r.release_s>t)note='等待对方过线';
+   if(r.strategy.startsWith('relay')||r.strategy.startsWith('doors')||['reservation','parking'].includes(r.strategy)){
+    const m=detail.match(/^(\d+) (after|needs) ([AB]) (\d+)$/);
+    if(what==='move'&&m)note=k+' 走第 '+m[1]+' 段';
+    if(what==='wait'&&m)note=k+' 等 '+m[3]+' 完成第 '+m[4]+' 段';
+    if(what==='verify')note=k+' 核对新反馈';
+    if(what==='arrived')note=k+' 完成第 '+detail+' 段';
+    if(what==='delay')note='B 额外等待 '+r.delay_s+' 秒';
+   }
+  }
+ }
+ if(r.exit_during_loss&&note==='已放行'&&a==='出场')note='断流中发出指令';
+ if(t>=r.duration_s-1e-6&&r.success){a=b='已停稳';note=fmt(r.duration_s)+' s 完成'}
+ return [a,note,b];
+}
+function line(g,x,y,X,Y,c,w=1,dash=[]){g.beginPath();g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.setLineDash([])}
+function circle(g,x,y,r,c,edge,w=1){
+ g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(c){g.fillStyle=c;g.fill()}if(edge){g.lineWidth=w;g.strokeStyle=edge;g.stroke()}
+}
+function txt(g,s,x,y,size,color=ink,align='left',weight=500,mono=false){
+ g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.font=weight+' '+size+'px '+(mono?'Consolas,monospace':'"Microsoft YaHei","PingFang SC",sans-serif');g.fillText(s,x,y)
+}
+function rangeFor(q){
+ const p=[...q.plan.A,...q.plan.B,...Object.values(q.bays)];
+ for(const [,ax,ay,bx,by] of q.track){p.push([ax,ay],[bx,by])}
+ const xs=p.map(p=>p[0]),ys=p.map(p=>p[1]);
+ return [Math.min(...xs)-.52,Math.min(...ys)-.54,Math.max(...xs)+.52,Math.max(...ys)+.54]
+}
+function union(a,b){return a.map((v,i)=>i<2?Math.min(v,b[i]):Math.max(v,b[i]))}
+function arena(g,w,h,q,t,bounds,options={plan:true,tf:false,gates:true}){
+ const [x0,y0,x1,y1]=bounds,s=Math.min(w/(x1-x0),h/(y1-y0));
+ const X=x=>w/2+(x-(x1+x0)/2)*s,Y=y=>h/2-(y-(y1+y0)/2)*s;
+ const r=q.row,current=sample(q,t),i=idx(q.track,t);
+ g.save();g.beginPath();g.rect(0,0,w,h);g.clip();
+ g.fillStyle='#f5f9f8';g.fillRect(0,0,w,h);
+ const grid=s>45?.5:1;
+ for(let a=X(0)% (s*grid);a<w;a+=s*grid)line(g,a,0,a,h,'#dde8e7',.8);
+ for(let a=Y(0)% (s*grid);a<h;a+=s*grid)line(g,0,a,w,a,'#dde8e7',.8);
+ for(const key of ['unknown','walls']){
+  g.fillStyle=key==='walls'?'#536b77':'#dce1e3';
+  for(const [a,b,c,d] of scene[key]){g.fillRect(X(a),Y(d),s*(c-a)+.3,s*(d-b)+.3)}
+ }
+ g.lineCap='round';g.lineJoin='round';
+ function poly(points,end,offset,color,width,dash,clock){
+  g.beginPath();g.setLineDash(dash);g.lineWidth=width;g.strokeStyle=color;
+  for(let k=0;k<=end;k++){const p=points[k],x=X(p[offset]),y=Y(p[offset+1]);
+   if(k===0||(clock&&p[0]-points[k-1][0]>.5))g.moveTo(x,y);else g.lineTo(x,y)
+  }g.stroke();g.setLineDash([])
+ }
+ for(const [j,k] of ['A','B'].entries()){
+  const p=q.plan[k],o=1+2*j,c=colors[j];
+  if(options.plan)poly(p,p.length-1,0,c+'bf',2,[5,5],false);
+  const [x,y]=p[p.length-1];circle(g,X(x),Y(y),11,'#ffffffa0',c,1.5);circle(g,X(x),Y(y),3,c);
+  if(options.gates&&q.bays[k]){
+   const [bx,by]=q.bays[k];g.save();g.translate(X(bx),Y(by));g.rotate(Math.PI/4);g.fillStyle='#fff';g.fillRect(-6,-6,12,12);
+   g.strokeStyle=c;g.lineWidth=1.7;g.strokeRect(-6,-6,12,12);g.restore()
+  }
+  poly(q.track,i,o,'#fff',6,[],true);poly(q.track,i,o,c,3.6,[],true);
+  if(options.tf&&q.tf.length){const it=idx(q.tf,t);poly(q.tf,it,o,purple,2,[1,4],true);
+   if(it>=0&&Math.min(t,r.duration_s)-q.tf[it][0]<.5){let a=q.tf[it];circle(g,X(a[o]),Y(a[o+1]),4,null,purple,2)}
+  }
+ }
+ if(current){
+  const [,ax,ay,bx,by,d]=current;
+  line(g,X(ax),Y(ay),X(bx),Y(by),d<r.threshold_m?'#b0322e':'#567384',1.7,[3,5]);
+  for(let j=0;j<2;j++){
+   const x=X(current[1+j*2]),y=Y(current[2+j*2]),c=colors[j],radius=r.threshold_m*s/2;
+   circle(g,x,y,radius,c+'1f',c+'a0',1.2);circle(g,x,y,Math.max(10,Math.min(radius*.70,16)),c,'white',2);
+   txt(g,j?'B':'A',x,y+1,14,'white','center',700,true)
+  }
+ }else{
+  g.fillStyle='#f3f5f5d0';g.fillRect(0,h/2-20,w,40);txt(g,'此时缺少位置样本',w/2,h/2,15,ink,'center')
+ }
+ const len=s>62?.5:1;
+ g.fillStyle='#ffffffea';g.fillRect(11,h-32,len*s+57,23);
+ line(g,19,h-20,19+len*s,h-20,ink,2);line(g,19,h-23,19,h-17,ink,2);line(g,19+len*s,h-23,19+len*s,h-17,ink,2);
+ txt(g,len+' m',26+len*s,h-19,11,ink,'left',600,true);
+ g.restore()
+}
+
+function graph(g,w,h,q,t,limit,ceiling){
+ g.save();g.fillStyle='white';g.fillRect(0,0,w,h);
+ const l=46,right=w-19,hi=13,base=h-23, r=q.row;
+ const X=x=>l+(right-l)*x/limit,Y=y=>base-y/ceiling*(base-hi);
+ g.fillStyle='#fff1ee';g.fillRect(l,Y(r.threshold_m),right-l,base-Y(r.threshold_m));
+ for(let d=0;d<=ceiling;d+=ceiling>5?2:1){
+  line(g,l,Y(d),right,Y(d),'#dbe4e7',1);
+  if(d%2===0||ceiling<=2)txt(g,d+(d===0?' m':''),l-8,Y(d),11,gray,'right',500,true)
+ }
+ line(g,l,Y(r.threshold_m),right,Y(r.threshold_m),'#bf5247',1.4,[5,3]);
+ const interval=[1,2,5,10,20,30,60,120,180].find(k=>limit/k<=7)||300;
+ for(let j=0;j<=limit;j+=interval)txt(g,j+'s',X(j),base+13,11,gray,'center',500,true);
+ for(const [key,color] of [['release_s','#15806c'],['inject_s','#ba5a28']]){
+  if(r[key]!=null)line(g,X(r[key]),hi,X(r[key]),base,color,1.3,[3,3])
+ }
+ function series(vals,stop,color,lw,dash=[]){
+  g.setLineDash(dash);g.beginPath();g.lineWidth=lw;g.strokeStyle=color;
+  for(let i=0;i<vals.length&&vals[i][0]<=stop;i++){
+   const row=vals[i],x=X(row[0]),y=Y(row[5]);if(!i||row[0]-vals[i-1][0]>.5)g.moveTo(x,y);else g.lineTo(x,y)
+  }g.stroke();g.setLineDash([])
+ }
+ series(q.track,limit,'#acbcc3',1.7);
+ series(q.track,t,'#234c65',2.3);
+ if($('tf').checked&&q.tf.length)series(q.tf,limit,purple,1.2,[2,3]);
+ circle(g,X(r.min_at_s),Y(r.min_m),3.6,'#b94931','#fff',1);
+ line(g,X(t),hi,X(t),base,ink,1.1);
+ const p=sample(q,t);if(p)circle(g,X(p[0]),Y(p[5]),4.4,ink,'#fff',1.6);
+ g.restore()
+}
+const presets=presetPairs();
+let selected=[],active=-1,time=0,end=1,bbox,ceiling=4,running=false,stamp=0;
+function canvas(id,w,h){
+ const c=$(id),scale=Math.min(2,Math.max(1,devicePixelRatio||1));
+ c.width=w*scale;c.height=h*scale;let g=c.getContext('2d');g.scale(scale,scale);return g;
+}
+const contexts=[];
+function buildSide(j){
+ const a=el('article'),n=j?'右':'左';
+ a.innerHTML='<div class="boxhead"><div class="num">0'+(j+1)+'</div><select id="pick'+j+'" aria-label="'+n+'侧记录"></select><span class="badge" id="tag'+j+'"></span></div>'+
+ '<div class="numbers">'+[['当前车距','m'],['最近车距','m'],['完成耗时','s']].map(([l,u],i)=>'<div><label id="metric'+j+i+'">'+l+'</label><b id="v'+j+i+'"></b> <small>'+u+'</small></div>').join('')+'</div>'+
+ '<canvas class="map" id="map'+j+'" aria-label="经过的路径和车心位置"></canvas>'+
+ '<div class="event" id="state'+j+'"><span></span><span></span><span></span></div>'+
+ '<canvas class="chart" id="chart'+j+'" aria-label="采样车心距随时间变化"></canvas>'+
+ '<div class="minBtns" id="links'+j+'"></div>';
+ $('boards').append(a);
+ let select=$('pick'+j);
+ const counts={};for(const q of selectable)counts[runName(q)]=(counts[runName(q)]||0)+1;
+ selectable.forEach((q,i)=>{const o=el('option',runName(q)+(counts[runName(q)]>1?' · '+q.row.run:''));o.title=q.row.run;o.value=i;select.append(o)});
+ select.onchange=()=>{const s=selected.slice();s[j]=selectable[select.value];choose(s,-1,0)};
+ contexts.push([canvas('map'+j,620,301),canvas('chart'+j,620,98)])
+}
+function prepare(j){
+ const q=selected[j],r=q.row,tag=$('tag'+j);
+ $('pick'+j).value=selectable.indexOf(q);$('pick'+j).title=r.run;
+ tag.textContent=status(r);tag.className='badge'+(r.success?'':r.stop==='stop_observed'?' amber':' warn');
+ $('metric'+j+'2').textContent=r.success?'完成耗时':'中止记录';
+ $('v'+j+'1').textContent=fmt(r.min_m,3);$('v'+j+'2').textContent=fmt(r.duration_s);
+ const links=$('links'+j);links.replaceChildren();
+ function link(title,t){if(t!=null)button(links,title+' '+fmt(t)+'s',()=>jump(t))}
+ link('最近',r.min_at_s);link('等反馈',r.proposed_s);link('放行',r.release_s);
+ for(const [s,k,e] of q.events)if(e==='abort'||e==='inject'||e==='delay'&&s>0||e==='restored'||e==='adjust')
+  link(({abort:'取消',inject:'注入',delay:'等候',restored:'恢复',adjust:'修正'})[e],s);
+ link(r.success?'完成':'结束',r.duration_s)
+}
+function draw(){
+ $('current').textContent=fmt(time)+' s';$('seek').value=time;
+ for(let j=0;j<2;j++){
+  const q=selected[j],cur=sample(q,time),st=state(q,time);
+  const ended=time>q.row.duration_s+.001;
+  $('metric'+j+'0').textContent=ended?'末帧车距':'当前车距';
+  $('v'+j+'0').textContent=fmt(cur?.[5],3);
+  const labels=$('state'+j).children;
+  labels[0].textContent='A · '+st[0];labels[1].textContent=st[1];labels[2].textContent='B · '+st[2];
+  const [m,c]=contexts[j];arena(m,620,301,q,time,bbox,{plan:$('plan').checked,tf:$('tf').checked,gates:$('gates').checked});
+  graph(c,620,98,q,time,end,ceiling)
+ }
+}
+function pause(){running=false;$('play').textContent='▶ 播放'}
+function jump(s){pause();time=Math.min(end,Math.max(0,s));draw()}
+function choose(pair,preset,initial){
+ selected=pair;active=preset;const [a,b]=selected;
+ end=Math.max(.01,...pair.map(q=>q.row.duration_s||q.track.at(-1)[0]));
+ bbox=union(rangeFor(a),rangeFor(b));
+ ceiling=Math.max(1,Math.ceil(Math.max(...pair.map(q=>Math.max(...q.track.map(p=>p[5]))))+.05));
+ $('seek').max=end;$('total').textContent=fmt(end)+' s';
+ for(const [j,e] of [...$('presets').children].entries()){e.className=j===preset?'on':'';e.setAttribute('aria-pressed',String(j===preset))}
+ $('story').textContent=preset<0?(a===b?'两侧为同一次记录，可选择不同轮次。':testName(a.row)===testName(b.row)?'自选记录。最近点取两台车同一帧的中心位置。':'两边试验条件不同，请分开看延迟、限速或故障的影响。'):presets[preset].note;
+ prepare(0);prepare(1);jump(initial??0)
+}
+function tick(now){
+ if(!running)return;
+ time=Math.min(end,time+(now-stamp)*Number($('rate').value)/1000);
+ stamp=now;draw();
+ if(time>=end)pause();else requestAnimationFrame(tick)
+}
+function toggle(){
+ if(running){pause();return}
+ if(time>=end-.01)time=0;
+ running=true;$('play').textContent='Ⅱ 暂停';stamp=performance.now();requestAnimationFrame(tick)
+}
+function table(id,headers,rows){
+ let table=$(id),head=el('thead'),hrow=el('tr'),body=el('tbody');
+ for(const x of headers)hrow.append(el('th',x));head.append(hrow);table.append(head,body);
+ for(const row of rows){let tr=el('tr');for(const val of row){let td=el('td');if(val instanceof Node)td.append(val);else td.textContent=val;tr.append(td)}body.append(tr)}
+}
+function tables(){
+ const gate=runs.some(q=>q.row.confirm_release||q.row.fault_at_s>3);
+ table('groupList',['情形','方法','出发 / 尝试','成功 / 尝试','成功耗时中位数','全组最小车距','预期响应',...(gate?['断流中发出场指令 / 断流试验','确认等待中位数']:[])],
+ groups.map(r=>[testName(r),label(r),r.started+' / '+r.attempts,r.completed+' / '+r.attempts,
+ r.median_s==null?'—':fmt(r.median_s)+' s',r.worst_gap_m==null?'—':fmt(r.worst_gap_m,3)+' m',
+ r.fault?r.responses_ok+' / '+r.attempts:'—',...(gate?[r.odom_losses?r.exits_during_loss+' / '+r.odom_losses:'—',r.median_confirm_delay_s!=null?fmt(r.median_confirm_delay_s,2)+' s':'—']:[])]));
+ table('recordList',['记录目录','情形','方法','结果','结束 / s','最近 / m','回放到'],
+ runs.map(q=>{let r=q.row,box=el('span'),span=el('span',status(r));span.title=r.reason;
+ if(q.track.length)for(const [j,side] of ['左','右'].entries())button(box,side,()=>{let pair=selected.slice();pair[j]=q;choose(pair,-1,0);$('boards').scrollIntoView({block:'center'})});
+ return [r.run,testName(r),label(r),span,fmt(r.duration_s),fmt(r.min_m,3),box]}))
+}
+$('mode').textContent=sim?(hasTruth?'SIM  /  GAZEBO':'SIM  /  TF'):'REAL  /  TF';
+$('tfLabel').hidden=$('tfKey').hidden=!hasTruth;
+$('method').textContent=(hasTruth?'主轨迹取自 Gazebo 模型状态，带点的紫色线是 TF 估计。两者基于各自采样时刻。':'轨迹来自机器人在地图里的 TF 估计，未使用外部位置真值。')+'虚线表示计划，彩色实线表示已经走过的路。图上方的结果和最小值取自完整记录，下方时间轴可以拖动。每组预设优先显示成功耗时居中的一轮，偶数次取较短的中间一轮。';
+$('footer').textContent=(sim?'本地仿真记录，不是实机录像。':'现场定位估计，需结合对应录像核实。')+'　'+runs.length+' 次尝试 · '+selectable.length+' 条可回放轨迹 · 离线查看，不会连接小车。';
+tables();
+if(!presets.length){
+ $('controls').hidden=true;$('story').textContent='没有可回放的样本，启动或预检失败已保留在下方表格。';
+}else{
+ buildSide(0);buildSide(1);
+ if(gateCompare){
+  document.querySelector('h1').textContent='放行前的最后一条消息';
+  document.querySelector('.strap').textContent='把两次试验并排停在决策时刻。左边直接放行，右边等两车回传新数据。';
+  $('rate').value='.25';
+  $('method').textContent+=' 断流对照优先选相同编号的第一对记录。预期响应衡量取消和停车记录，另列是否在断流期间发出出场指令。';
+ }
+ presets.forEach((p,i)=>button($('presets'),p.title,()=>choose([p.a,p.b],i,p.start??0)));
+ $('play').onclick=toggle;$('start').onclick=()=>jump(0);$('seek').oninput=ev=>jump(Number(ev.target.value));
+ $('back').onclick=()=>jump(time-1);$('next').onclick=()=>jump(time+1);
+ for(const id of ['plan','tf','gates'])$(id).onchange=draw;
+ document.addEventListener('keydown',e=>{
+  if(['SELECT','INPUT','BUTTON','SUMMARY'].includes(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowLeft'){e.preventDefault();jump(time-1)}if(e.key==='ArrowRight'){e.preventDefault();jump(time+1)}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ const first=presets[0];choose([first.a,first.b],0,first.start??first.b.row.min_at_s)
+}
+</script>
+</body></html>

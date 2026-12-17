@@ -1,0 +1,145 @@
+{
+  "nav_start": "service_ready_v1",
+  "rviz_fps": 6,
+  "sim_profile": "swap_v3",
+  "scene": "team wall approximation, example starts only",
+  "rmw": "rmw_fastrtps_cpp",
+  "success": true,
+  "locate": {
+    "tb_peer": {
+      "error_m": 0.020669434282700544,
+      "error_deg": 0.049339769217688116
+    },
+    "tb_exam": {
+      "error_m": 0.007676063600961293,
+      "error_deg": 0.08760861458108914
+    }
+  },
+  "strategy": "reservation",
+  "starts": {
+    "tb_exam": [
+      -0.44227854087442664,
+      -0.9518300508913277
+    ],
+    "tb_peer": [
+      -0.8250304480670303,
+      1.0820580919376788
+    ]
+  },
+  "bays": null,
+  "diagonal": true,
+  "planner": "reservation",
+  "placement_hint": false,
+  "both_maps": true,
+  "detour": false,
+  "inset_cm": 0,
+  "b_yaw_deg": 0,
+  "delay_s": 0.0,
+  "sensor_rates": {
+    "tb_exam": [
+      {
+        "sensor": "hls_lfcd_lds",
+        "type": "ray",
+        "original_hz": 5.0,
+        "configured_hz": 10
+      },
+      {
+        "sensor": "lab7_rgb",
+        "type": "camera",
+        "original_hz": 15.0,
+        "configured_hz": 10
+      }
+    ],
+    "tb_peer": [
+      {
+        "sensor": "hls_lfcd_lds",
+        "type": "ray",
+        "original_hz": 5.0,
+        "configured_hz": 10
+      },
+      {
+        "sensor": "lab7_rgb",
+        "type": "camera",
+        "original_hz": 24.0,
+        "configured_hz": 10
+      }
+    ]
+  },
+  "pair_s": 8.393,
+  "local_grid_m": 0.0075,
+  "bay_stop_xy_m": 0.02,
+  "search": {
+    "doors": {
+      "A": {
+        "turn_at": [
+          -0.2516666666666669,
+          -0.6216666666666668
+        ],
+        "spare_m": 0.07509630998633013,
+        "options": 845,
+        "heading_correction_deg": -0.25560480280105247
+      },
+      "B": {
+        "turn_at": [
+          -1.0683333333333334,
+          0.6949999999999998
+        ],
+        "spare_m": 0.061360423491654686,
+        "options": 422,
+        "heading_correction_deg": 0.4076459357819851
+      }
+    },
+    "moves": 10,
+    "mapf": {
+      "algorithm": "reservation",
+      "priority_order": [
+        "B",
+        "A"
+      ],
+      "concurrent_steps": 5,
+      "wait_steps": {
+        "A": 0,
+        "B": 0
+      },
+      "initial_wait_steps": 0
+    },
+    "centre": {
+      "candidates": 80,
+      "expanded": 356
+    },
+    "planner_elapsed_s": 5.1678745899989735,
+    "both_maps": {
+      "ages_s": {
+        "A_map": 1.1,
+        "A_pose": -0.031,
+        "B_map": 0.0,
+        "B_pose": -0.036
+      },
+      "blocked_only_a": 21,
+      "blocked_only_b": 11
+    },
+    "plan_s": 6.279768393000268
+  },
+  "feedback_timing": {
+    "profile": "swap_v3",
+    "wall_cap_s": 1.2,
+    "max_wall_gap_s": {
+      "A_odom": 0.18534,
+      "B_odom": 0.16479,
+      "A_scan": 0.32521,
+      "B_scan": 0.4128
+    },
+    "extended_checks": {}
+  },
+  "duration_s": 94.9,
+  "reason": "",
+  "swap_error_m": {
+    "A": 0.01645420536574789,
+    "B": 0.034108301767942655
+  },
+  "padded_world_m": {
+    "A": 0.06733798206852812,
+    "B": 0.06047146902658471
+  },
+  "max_observer_gap_s": 0.10000000000000853
+}

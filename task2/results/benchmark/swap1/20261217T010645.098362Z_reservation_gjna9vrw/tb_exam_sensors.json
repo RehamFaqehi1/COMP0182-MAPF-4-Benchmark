@@ -1,0 +1,14 @@
+[
+  {
+    "sensor": "hls_lfcd_lds",
+    "type": "ray",
+    "original_hz": 5.0,
+    "configured_hz": 10
+  },
+  {
+    "sensor": "lab7_rgb",
+    "type": "camera",
+    "original_hz": 15.0,
+    "configured_hz": 10
+  }
+]

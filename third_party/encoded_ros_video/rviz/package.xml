@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>encoded_stream_rviz</name>
+  <version>1.0.0</version>
+  <description>In-process encoded video display with optional ArUco annotation for RViz.</description>
+  <maintainer email="lab@example.invalid">MAS lab</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ros_video_decoder</depend>
+  <depend>pluginlib</depend>
+  <depend>qtbase5-dev</depend>
+  <depend>rclcpp</depend>
+  <depend>rviz_common</depend>
+  <depend>rviz_default_plugins</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

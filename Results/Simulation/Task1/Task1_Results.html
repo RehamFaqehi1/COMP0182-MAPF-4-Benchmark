@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>Task 1 · Fruit search results</title>
+<style>
+:root{--ink:#122d33;--teal:#086357;--muted:#516771;--line:#d5e0de;--paper:#f3f6f4}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif;margin:0}
+main,header>div{max-width:1190px;margin:auto;padding:0 32px}header{background:#0d3539;color:white;border-bottom:4px solid #49b99b}header>div,.row{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header>div{min-height:63px;letter-spacing:.075em;font-weight:650;font-size:12px}header span{color:#aaebd8}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.04em;line-height:1.12;margin:0 0 9px}h2{font-size:20px;letter-spacing:-.02em;margin:0}p{margin:6px 0;color:var(--muted)}.top{margin:35px 0 23px}
+button,.pick{display:inline-block;background:var(--teal);padding:11px 18px;color:white;cursor:pointer;border-radius:7px;font:600 14px/1.5 system-ui;border:1px solid var(--teal)}
+button:hover,.pick:hover{background:#08403f}button.sub,.sub{background:white;color:var(--teal)}button.sub:hover,.sub:hover{background:#eff8f4}.pick:focus-within{outline:2px solid orange}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.panel{padding:24px;background:white;border:1px solid var(--line);border-radius:13px;margin:15px 0}
+#start{margin-top:26px;padding:34px;max-width:900px}#start li{margin:13px 0}#start ol{padding-left:22px}
+small,footer,.small{color:var(--muted);font-size:13px}code{font-size:13px;background:#e9f1ef;padding:3px 6px;overflow-wrap:anywhere}
+#status{color:var(--teal);font-weight:600}#status.warn,.fail{color:#974512}#note{padding:14px 18px;background:#e4f3ec;border-left:4px solid #20816c;margin:14px 0}#note.unequal{background:#fff4e6;border-color:#ba781e}
+.table{overflow:auto;margin-top:12px}table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{border-bottom:1px solid #e6eceb;padding:11px 9px}th{text-align:right;color:var(--muted);font-size:12px;font-weight:600}
+td:first-child,th:first-child{text-align:left;padding-left:0}tbody tr:last-child td{border:0}.dot{display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:50%;margin-right:8px}
+#cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));margin-top:14px}.card{padding:15px;border:1px solid #deebe7;border-radius:10px}
+.card svg{display:block;width:100%;height:auto}.card h3{font-size:17px;letter-spacing:-.02em;margin:0}.card p{font-size:13px;overflow-wrap:anywhere}.bar{height:4px;background:#e7efee;margin-top:4px;border-radius:3px}.bar i{height:100%;display:block;border-radius:3px}
+details summary{cursor:pointer;font-weight:600}.reason{white-space:normal;min-width:190px;text-align:left;max-width:320px}a{color:var(--teal)}
+footer{padding:12px 0 38px}label input{position:absolute;width:1px;height:1px;opacity:0}select{font:inherit;border:1px solid var(--line);border-radius:6px;width:100%;font-size:12px;padding:5px 2px;color:var(--ink)}
+[hidden]{display:none!important}@media(max-width:690px){main,header>div{padding:0 14px}.panel,#start{padding:15px}.top{margin-top:20px}header>div{gap:3px;min-height:55px}}
+@media print{body{background:white}header,.actions,#status,details,.pick,select,button{display:none!important}main{padding:0}h1{font-size:26px}.panel{padding:12px;break-inside:avoid}#cards{grid-template-columns:repeat(3,1fr)}th,td{font-size:10px;padding:4px}p,footer,.small,.card p{font-size:10px}.card{padding:6px}}
+</style><style>
+@page{size:A4;margin:12mm 11mm}body{font-family:"Open Sans",Arial,sans-serif}h1{margin-bottom:8px}h2{font-size:18px}.lead{max-width:750px}.row .actions{align-self:center}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.num{border:1px solid var(--line);border-radius:10px;background:white;padding:16px 19px}.num b{display:block;font-size:30px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums;color:#075d54}.num small{font-size:12px;color:#47616b}
+strong{color:#0e3d41}#summary td,#summary th{padding-block:13px}#summary tr:last-child{background:#e9f5f0;font-weight:bold}#summary tr:last-child td:first-child{padding-left:8px}
+#source td,#source th{font-size:13px}#source td:nth-child(2),#source th:nth-child(2){text-align:left}#source td:nth-child(2){font-family:monospace}
+#source td:nth-child(3){font-family:monospace}.source{background:#e4f1ed;padding:16px 21px;border-radius:8px;color:#234c4b}.box h2{margin-bottom:6px}.box p{line-height:1.55}
+.inline{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.inline button{padding:9px 15px}footer{font-size:12px}
+@media(max-width:690px){#facts{grid-template-columns:1fr}.lead{width:100%}}
+@media print{header{display:block}header>div{min-height:34px;padding:0 14px;font-size:10px}.top{margin:18px 0}#facts{gap:8px}.num{padding:10px}.num b{font-size:22px}.num small{font-size:10px}.screen,#status{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{font-size:15px}p,.box p,.small,footer{font-size:11px}.panel{padding:13px 11px;margin:12px 0}.table{margin-top:7px;overflow:visible}#summary td,#summary th{padding-block:9px}.source{font-size:11px;padding:11px}#source td,#source th{font-size:10.5px}th,td{font-size:10.5px}.lead p{font-size:12px}.card h3{font-size:12px}#plots{break-before:page}footer{padding-bottom:0}}
+</style></head>
+<body><header><div>COMP0182 &nbsp; / &nbsp; REAL-WORLD MULTI-AGENT SYSTEMS <span>TASK 1 &nbsp; · &nbsp; GAZEBO</span></div></header>
+<main>
+<section class="top row"><div class="lead"><h1>Fruit search results</h1><p>Three successful Gazebo runs from bay A2. In each run the robot read B1, B2 and B3 in order, then parked in the correct room.</p></div>
+<div class="actions"><button class="sub" id="csv">Save CSV</button><button id="print">Print / PDF</button></div></section>
+<section id="facts"><div class="num"><small>Mean simulation time</small><b>150.97 s</b></div><div class="num"><small>Mean path length</small><b>3.87 m</b></div><div class="num"><small>Mean parking error</small><b>3.55 cm</b></div></section>
+<section class="panel"><h2>Time, distance and parking accuracy</h2><div id="summary" class="table"></div><p class="small">Simulation time follows the Gazebo clock. Wall time measures the real time taken by the mission program from preflight. Each bar is scaled to the largest value in its column.</p></section>
+<section class="panel box"><h2>Why the apple run was shorter</h2>
+<p>The apple run covered <strong>1.29 m less distance (28.2%)</strong> and took <strong>35.0 s less simulation time (20.8%)</strong> than the strawberry run. All searches ended at B3. The apple was in Room 3, close to the last observation point. The strawberry required a return to Room 1. This difference in destinations helps explain the result.</p>
+<p>Apple had the smallest final position error (2.28 cm). Banana had the smallest heading error (1.59°). In all three runs, the recorded position error stayed below the 15 cm parking threshold.</p></section>
+<section class="panel"><h2>Localisation and clearance</h2><div id="accuracy" class="table"></div>
+<p class="small">The largest difference between estimated start positions was 2.84 mm. World and map margins are the minimum modelled clearances to simulated walls and the occupancy map respectively. These measurements describe the simulation.</p></section>
+<section class="panel"><h2>Original run folders</h2><p class="small">Ubuntu &nbsp; <code>~/.local/state/comp0182-practice/</code></p><div class="table" id="source"></div>
+<p class="small">Each folder contains <b>verification.json</b> for the Gazebo verdict, <b>truth.json</b> for the recorded poses and <b>replay.html</b> for playback. Mission files are under <b>logs/missions/</b>.</p>
+<div class="screen"><p>To add recorded paths, select the <strong>comp0182-practice</strong> folder. Only the three listed runs are used. The files stay on this computer.</p>
+<div class="inline"><label class="pick"><input type="file" webkitdirectory multiple id="folder">Load recorded paths</label><button class="sub" id="save">Save ZIP</button></div><p id="status" role="status">The ZIP includes the CSV and transcribed verdicts. Loading local files adds the original records.</p></div></section>
+<section id="plots" class="panel" hidden><h2>Gazebo trajectories</h2><p class="small">Same scale in metres. Square = start, filled circle = finish. B1–B3 mark requested viewing positions. Gaps above 0.55 s break the line.</p><div id="cards"></div></section>
+<div class="source"><strong>Scope.</strong> One verified pass per fruit, using the same map, left start, Fast DDS and marker order 42 → 7 → 23. Earlier failed attempts are excluded. These selected runs cannot establish reliability or an overall success rate.</div>
+<footer>Source · Console verdicts from the three Task 1 missions recorded on 16 December 2026 UTC. All calculations use the unrounded values.</footer>
+</main><script>
+const $=id=>document.getElementById(id), fruits=['strawberry','banana','apple'], palette=['#c4405b','#ac7206','#078069'];
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—',cm=x=>Number.isFinite(x)?x*100:null;
+const pretty=f=>f[0].toUpperCase()+f.slice(1), room=s=>String(s||'—').replace('room_','Room '), esc=x=>String(x??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+function status(s,warn=false){$('status').textContent=s;$('status').className=warn?'warn':''}
+const reader=new TextDecoder(),encoder=new TextEncoder();
+function table(head,data){return '<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function icon(i){return '<span class="dot" style="background:'+palette[i]+'"></span>'+pretty(fruits[i])}
+function bar(n,m,i){return fmt(n)+(Number.isFinite(n)&&m>0?'<div class="bar"><i style="width:'+100*n/m+'%;background:'+palette[i]+'"></i></div>':'')}
+
+const pick=[{"dir": "GAZEBO-search-au7tcxn9", "d": {"success": true, "rmw": "rmw_fastrtps_cpp", "engine": "Gazebo Classic", "world": "team-wall approximation", "side": "left", "shift_cm": 0, "jitter": null, "place_cm": null, "policy": "ordered", "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135", "expected_ids": [42, 7, 23], "turns": true, "bay": "a2", "signs": {"room_1": 42, "room_2": 7, "room_3": 23}, "target": "strawberry", "chosen": "room_1", "expected_room": "room_1", "locate_error_m": 0.01548086606614446, "locate_error_deg": 0.09627794001155474, "locate_s": 3.364, "start_check": {"pose": [-1.652, -0.4431, 1.0415], "tf_samples": 19, "tf_span_s": 0.612, "camera_stamps_ns": [16189000000, 16254000000, 16389000000], "localisation": {"samples": 5, "worst_streak": 0, "longest_drift": 0, "stamp_ns": 16483000000, "wall_fraction": 0.9917, "score": 0.9127}}, "wall_checks": 804, "evidence": "logs/missions/SIM_20261216_235946_014016.json", "duration_s": 193.348, "min_world_margin_m": 0.0744963620297438, "max_truth_gap_s": 0.10000000000002274, "end_error_m": 0.0519402247994951, "end_error_deg": 2.003866245429293, "min_map_margin_m": 0.03672430282468368, "elapsed_sim_s": 168.60000000000002, "path_length_m": 4.593554164064201}}, {"dir": "GAZEBO-search-osxq33z1", "d": {"success": true, "rmw": "rmw_fastrtps_cpp", "engine": "Gazebo Classic", "world": "team-wall approximation", "side": "left", "shift_cm": 0, "jitter": null, "place_cm": null, "policy": "ordered", "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135", "expected_ids": [42, 7, 23], "turns": true, "bay": "a2", "signs": {"room_1": 42, "room_2": 7, "room_3": 23}, "target": "banana", "chosen": "room_2", "expected_room": "room_2", "locate_error_m": 0.016794087785858666, "locate_error_deg": 0.13272992741474024, "locate_s": 3.546, "start_check": {"pose": [-1.6507, -0.4431, 1.0421], "tf_samples": 19, "tf_span_s": 0.612, "camera_stamps_ns": [15277000000, 15544000000, 16077000000], "localisation": {"samples": 5, "worst_streak": 0, "longest_drift": 0, "stamp_ns": 16325000000, "wall_fraction": 0.9833, "score": 0.9144}}, "wall_checks": 700, "evidence": "logs/missions/SIM_20261216_235413_990121.json", "duration_s": 176.662, "min_world_margin_m": 0.07813933273225909, "max_truth_gap_s": 0.20000000000000284, "end_error_m": 0.03169014516568753, "end_error_deg": 1.5943810626824075, "min_map_margin_m": 0.04622247040573191, "elapsed_sim_s": 150.7, "path_length_m": 3.723826155978097}}, {"dir": "GAZEBO-search-ytyqxgvp", "d": {"success": true, "rmw": "rmw_fastrtps_cpp", "engine": "Gazebo Classic", "world": "team-wall approximation", "side": "left", "shift_cm": 0, "jitter": null, "place_cm": null, "policy": "ordered", "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135", "expected_ids": [42, 7, 23], "turns": true, "bay": "a2", "signs": {"room_1": 42, "room_2": 7, "room_3": 23}, "target": "apple", "chosen": "room_3", "expected_room": "room_3", "locate_error_m": 0.018284454062201312, "locate_error_deg": 0.11622394355380361, "locate_s": 6.775, "start_check": {"pose": [-1.6492, -0.4436, 1.0418], "tf_samples": 19, "tf_span_s": 0.612, "camera_stamps_ns": [19941000000, 20143000000, 20306000000], "localisation": {"samples": 5, "worst_streak": 0, "longest_drift": 0, "stamp_ns": 20522000000, "wall_fraction": 0.9917, "score": 0.9098}}, "wall_checks": 622, "evidence": "logs/missions/SIM_20261216_234825_132223.json", "duration_s": 155.501, "min_world_margin_m": 0.07775427583069335, "max_truth_gap_s": 0.20000000000000284, "end_error_m": 0.02280833441545234, "end_error_deg": 3.766897591362754, "min_map_margin_m": 0.053992355101630515, "elapsed_sim_s": 133.60000000000002, "path_length_m": 3.299591666786042}}], data=pick.map(r=>r.d),csv="\ufefffruit,status,expected_room,selected_room,B1_id,B2_id,B3_id,elapsed_sim_s,mission_wall_s,path_length_m,parking_error_cm,heading_error_deg,min_world_margin_cm,min_map_margin_cm,localisation_time_s,localisation_error_cm,localisation_yaw_error_deg,start_x_m,start_y_m,start_yaw_rad,bay,policy,turns,wall_checks,max_truth_gap_s,rmw,map_sha256,mission_start_utc,run_folder,mission_file\r\nstrawberry,PASS,room_1,room_1,42,7,23,168.6,193.348,4.59355416,5.19402248,2.00386625,7.4496362,3.67243028,3.364,1.54808661,0.09627794,-1.652,-0.4431,1.0415,a2,ordered,True,804,0.1,rmw_fastrtps_cpp,c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135,2026-12-16T23:59:46.014016Z,GAZEBO-search-au7tcxn9,logs/missions/SIM_20261216_235946_014016.json\r\nbanana,PASS,room_2,room_2,42,7,23,150.7,176.662,3.72382616,3.16901452,1.59438106,7.81393327,4.62224704,3.546,1.67940878,0.13272993,-1.6507,-0.4431,1.0421,a2,ordered,True,700,0.2,rmw_fastrtps_cpp,c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135,2026-12-16T23:54:13.990121Z,GAZEBO-search-osxq33z1,logs/missions/SIM_20261216_235413_990121.json\r\napple,PASS,room_3,room_3,42,7,23,133.6,155.501,3.29959167,2.28083344,3.76689759,7.77542758,5.39923551,6.775,1.82844541,0.11622394,-1.6492,-0.4436,1.0418,a2,ordered,True,622,0.2,rmw_fastrtps_cpp,c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135,2026-12-16T23:48:25.132223Z,GAZEBO-search-ytyqxgvp,logs/missions/SIM_20261216_234825_132223.json\r\n";
+const avg=k=>data.reduce((s,d)=>s+d[k],0)/3;
+const max=k=>Math.max(...data.map(d=>d[k]));
+const runs=data.map((d,i)=>['<b>'+icon(i)+'</b>',room(d.chosen),bar(d.elapsed_sim_s,max('elapsed_sim_s'),i),fmt(d.duration_s),bar(d.path_length_m,max('path_length_m'),i),fmt(cm(d.end_error_m)),fmt(d.end_error_deg)]);
+runs.push(['Mean','—',fmt(avg('elapsed_sim_s')),fmt(avg('duration_s')),fmt(avg('path_length_m')),fmt(cm(avg('end_error_m'))),fmt(avg('end_error_deg'))]);
+$('summary').innerHTML=table(['Target','Room','Sim time (s)','Wall time (s)','Path (m)','Error (cm)','Yaw error (°)'],runs);
+$('accuracy').innerHTML=table(['Target','Initial error (cm)','Localisation (s)','World margin (cm)','Map margin (cm)'],data.map((d,i)=>[icon(i),fmt(cm(d.locate_error_m)),fmt(d.locate_s),fmt(cm(d.min_world_margin_m)),fmt(cm(d.min_map_margin_m))]));
+$('source').innerHTML=table(['Target','Run folder','Mission file','Verdict'],pick.map((r,i)=>[pretty(r.d.target),r.dir,r.d.evidence.split('/').pop(),'<b style="color:#086357">PASS</b>']));
+function download(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+$('csv').onclick=()=>download(new Blob([csv],{type:'text/csv'}),'Task1_Results.csv');
+$('print').onclick=()=>window.print();
+let selected=new Map;
+$('folder').onchange=async function(){
+ selected.clear();$('plots').hidden=true;
+ const allowed=new Set(pick.flatMap(r=>['verification.json','truth.json','scenario.json','replay.html',r.d.evidence].map(k=>r.dir+'/'+k)));
+ const local=new Map();
+ for(const f of this.files){const path=f.webkitRelativePath.split('/');const i=path.findIndex(k=>k.startsWith('GAZEBO-search-'));if(i>=0){const key=path.slice(i).join('/');if(allowed.has(key))local.set(key,f)}}
+ this.value='';
+ const json=async name=>{try{return JSON.parse(await local.get(name).text())}catch{return null}};
+ const tracks=[],pts=[];
+ for(const r of pick){
+ const d=await json(r.dir+'/verification.json');
+ if(!d?.success||d.target!==r.d.target||d.map_sha256!==r.d.map_sha256||d.evidence!==r.d.evidence)continue;
+ for(const [p,file] of local)if(p.startsWith(r.dir+'/'))selected.set(p,file);
+ const a=await json(r.dir+'/truth.json'), m=await json(r.dir+'/'+d.evidence);
+ const track=Array.isArray(a)?a.filter(p=>Array.isArray(p)&&p.length>=3&&p.slice(0,3).every(Number.isFinite)).map(p=>[p[1],p[2],p[0]]):[];
+ const stops=(Array.isArray(m?.arrivals)?m.arrivals:[]).slice(0,3).map(a=>a.requested).filter(p=>Array.isArray(p)&&p.length>=2&&p.slice(0,2).every(Number.isFinite));
+ tracks.push({r,track,stops});for(const p of [...track,...stops])pts.push(p)
+ }
+ const n=tracks.filter(t=>t.track.length).length;status(n+' of 3 recorded trajectories loaded. '+selected.size+' matching source files available for export.',n!==3);
+ if(!n)return;
+ const range=i=>pts.reduce(([a,b],p)=>[Math.min(a,p[i]),Math.max(b,p[i])],[Infinity,-Infinity]);
+const [x0,x1]=range(0),[y0,y1]=range(1),scale=Math.min(235/Math.max(x1-x0,.1),178/Math.max(y1-y0,.1));
+const x=p=>145+scale*(p[0]-(x0+x1)/2),y=p=>111-scale*(p[1]-(y0+y1)/2);
+function chart(set,c){
+ if(!set?.track.length)return '<p>No recorded trajectory found.</p>';
+ const {track,stops}=set,start=track[0],end=track.at(-1);
+ let svg='<svg viewBox="0 0 300 235" role="img" aria-label="Gazebo trajectory in map coordinates"><rect x="2" y="5" width="296" height="213" rx="7" fill="#f2f6f5"/>';
+ for(let k=0;k<2;k++){let [l,h]=range(k);const step=Math.max(.5,Math.ceil((h-l)/6*2)/2);for(let j=Math.ceil(l/step)*step,count=0;j<=h&&count++<10;j+=step){
+ const line=k?y([0,j]):x([j,0]);
+ svg+='<path d="'+(k?'M5 '+line+'H297':'M'+line+' 6V218')+'" stroke="#d9e3df"/><text fill="#556c70" font-size="9" text-anchor="middle" x="'+(k?14:line)+'" y="'+(k?line-3:231)+'">'+fmt(j,1)+'</text>'}}
+ svg+='<path d="'+track.map((p,i)=>(!i||p[2]-track[i-1][2]>.55?'M':'L')+x(p).toFixed(1)+' '+y(p).toFixed(1)).join(' ')+'" stroke="'+c+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
+ for(const [i,p] of stops.entries())svg+='<circle cx="'+x(p)+'" cy="'+y(p)+'" r="4" stroke="#263b44" stroke-width="1.5" fill="white"/><text x="'+(x(p)+6)+'" y="'+(y(p)-5)+'" font-size="11" fill="#16313a" font-weight="700">B'+(i+1)+'</text>';
+ return svg+'<rect x="'+(x(start)-4)+'" y="'+(y(start)-4)+'" width="8" height="8" fill="#18343a"/><circle cx="'+x(end)+'" cy="'+y(end)+'" r="5.5" fill="'+c+'" stroke="white" stroke-width="1.8"/></svg>'
+}
+
+ $('cards').innerHTML=pick.map((r,i)=>'<div class="card"><h3>'+icon(i)+'</h3>'+chart(tracks.find(t=>t.r===r),palette[i])+'</div>').join('');
+ $('plots').hidden=false;
+};
+const tab=Array.from({length:256},(_,v)=>{for(let j=0;j<8;j++)v=v&1?(v>>>1)^0xedb88320:v>>>1;return v});
+const h=(...x)=>new Uint8Array(x.flatMap(n=>[n&255,n>>>8&255]));
+function archive(entries){
+ const chunks=[],index=[];let start=0,size=0;const now=new Date(),time=now.getHours()*2048+now.getMinutes()*32+(now.getSeconds()>>1),date=(now.getFullYear()-1980)*512+(now.getMonth()+1)*32+now.getDate();
+ for(const [name,b] of entries){
+ const fn=encoder.encode(name);let v=-1;for(const c of b)v=(v>>>8)^tab[(v^c)&255];v=~v;
+ const n=b.length,info=h(20,2048,0,time,date,v,v>>>16,n,n>>>16,n,n>>>16,fn.length,0);
+ const a=h(0x4b50,0x0403),header=h(0x4b50,0x0201,20),tail=h(0,0,0,0,0,start,start>>>16);
+ chunks.push(a,info,fn,b);index.push(header,info,tail,fn);
+ size+=header.length+info.length+tail.length+fn.length;start+=a.length+info.length+fn.length+n;
+ }
+ return new Blob([...chunks,...index,h(0x4b50,0x0605,0,0,entries.length,entries.length,size,size>>>16,start,start>>>16,0)],{type:'application/zip'})
+}
+$('save').onclick=async()=>{try{
+ const entries=[['Task1_Results.csv',encoder.encode(csv)],['console_results.json',encoder.encode(JSON.stringify(pick,null,2))]];
+ for(const [name,f] of selected)entries.push([name,new Uint8Array(await f.arrayBuffer())]);
+ download(archive(entries),'Task1_Results.zip');
+ status('ZIP prepared with the comparison, console records and '+selected.size+' original local files.')
+}catch(e){status('The folder could not be read. Select it again.',true)}};
+</script></body></html>

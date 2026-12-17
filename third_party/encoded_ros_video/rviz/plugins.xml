@@ -1,0 +1,7 @@
+<library path="encoded_stream_rviz">
+  <class name="encoded_stream_rviz/CameraStream"
+         type="encoded_stream_rviz::CameraStream"
+         base_class_type="rviz_common::Display">
+    <description>View an encoded video stream in RViz with optional ArUco annotation.</description>
+  </class>
+</library>

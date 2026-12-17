@@ -1,0 +1,9 @@
+# Optional small-arena motion and measurement model for both field tasks.
+# No seed pose, frames, clocks or topic names here.
+alpha1: 0.08
+alpha2: 0.04
+alpha3: 0.10
+alpha4: 0.04
+sigma_hit: 0.075
+update_min_d: 0.035
+update_min_a: 0.055

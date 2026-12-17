@@ -1,0 +1,6 @@
+* -text
+*.pgm binary
+*.png binary
+*.pdf binary
+*.npz binary
+*.h264 binary

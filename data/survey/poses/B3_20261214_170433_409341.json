@@ -1,0 +1,25 @@
+{
+  "mode": "REAL",
+  "robot": "tb_112",
+  "domain": "78",
+  "map_sha256": "c55b64429fea6662fb8986727e70b78017e061322a4c0e8196c562960fe46135",
+  "station": "B3",
+  "utc": "20261214_170433_409341",
+  "success": true,
+  "reason": "",
+  "pose": [
+    0.0669,
+    0.0573,
+    1.1747
+  ],
+  "tf_samples": 14,
+  "tf_span_s": 0.65,
+  "marker_id": 42,
+  "label": "strawberry",
+  "image_stamps_ns": [
+    1797267875721491015,
+    1797267875754537901,
+    1797267875788928262
+  ],
+  "map_footprint_clear": true
+}
